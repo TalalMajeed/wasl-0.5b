@@ -1,0 +1,17 @@
+{
+  "model": "base",
+  "path": "Qwen/Qwen2.5-0.5B",
+  "split": "test",
+  "urdu": {
+    "ppl": 15.366,
+    "nll": 2.73216,
+    "tokens": 16320,
+    "bits_per_byte": 1.45955
+  },
+  "english": {
+    "ppl": 26.1905,
+    "nll": 3.2654,
+    "tokens": 16320,
+    "bits_per_byte": 0.98356
+  }
+}

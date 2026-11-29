@@ -1,0 +1,17 @@
+{
+  "model": "sft_cpt_u75",
+  "path": "/Users/talal/Downloads/academics/llm-project/experiments/smoke/models/sft_cpt_u75",
+  "split": "test",
+  "urdu": {
+    "ppl": 13.726,
+    "nll": 2.61929,
+    "tokens": 16320,
+    "bits_per_byte": 1.39925
+  },
+  "english": {
+    "ppl": 26.1882,
+    "nll": 3.26531,
+    "tokens": 16320,
+    "bits_per_byte": 0.98354
+  }
+}

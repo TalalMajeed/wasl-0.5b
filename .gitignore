@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# shared raw downloads
+/data/
+# experiment artefacts too large for git; stats and results stay tracked
+experiments/*/checkpoints/
+experiments/*/models/
+experiments/*/data/**/*.npy
+experiments/*/data/**/*.jsonl
+experiments/*/outputs/quant/*.txt
+*.safetensors
+*.gguf
+src/*.egg-info/

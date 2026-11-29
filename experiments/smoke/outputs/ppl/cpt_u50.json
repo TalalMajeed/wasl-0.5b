@@ -1,0 +1,17 @@
+{
+  "model": "cpt_u50",
+  "path": "/Users/talal/Downloads/academics/llm-project/experiments/smoke/models/cpt_u50",
+  "split": "test",
+  "urdu": {
+    "ppl": 13.5676,
+    "nll": 2.60768,
+    "tokens": 16320,
+    "bits_per_byte": 1.39305
+  },
+  "english": {
+    "ppl": 26.0594,
+    "nll": 3.26038,
+    "tokens": 16320,
+    "bits_per_byte": 0.98205
+  }
+}

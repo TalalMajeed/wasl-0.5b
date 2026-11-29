@@ -1,0 +1,32 @@
+[project]
+name = "wasl"
+version = "0.1.0"
+description = "Wasl-0.5B: bilingual Urdu-English Qwen2.5-0.5B via continual pre-training and SFT (CS-417 semester project)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.46,<5",
+    "peft>=0.13",
+    "trl>=0.12",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "pydantic>=2.7",
+    "pydantic-ai-slim[openai,anthropic,google]>=1.0",
+    "pyyaml>=6",
+    "regex",
+    "numpy",
+    "tqdm",
+    "sacrebleu>=2.4",
+    "gdown>=5",
+    "huggingface_hub>=0.25",
+]
+
+[project.optional-dependencies]
+demo = ["gradio>=5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

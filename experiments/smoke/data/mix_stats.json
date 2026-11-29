@@ -1,0 +1,64 @@
+{
+  "seq_len": 256,
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "heldout": {
+    "urdu_val": {
+      "documents_used": 20,
+      "tokens": 16384,
+      "words": 5329,
+      "tokens_per_word": 3.074,
+      "exhausted": false
+    },
+    "urdu_test": {
+      "documents_used": 33,
+      "tokens": 16384,
+      "words": 5422,
+      "tokens_per_word": 3.022,
+      "exhausted": false
+    },
+    "english_val": {
+      "documents_used": 24,
+      "tokens": 16384,
+      "words": 13017,
+      "tokens_per_word": 1.259,
+      "exhausted": false
+    },
+    "english_test": {
+      "documents_used": 29,
+      "tokens": 16384,
+      "words": 13181,
+      "tokens_per_word": 1.243,
+      "exhausted": false
+    }
+  },
+  "runs": {
+    "cpt_u50": {
+      "urdu_share": 0.5,
+      "blocks": 800,
+      "urdu_tokens": 102400,
+      "english_tokens": 102400,
+      "urdu_blocks_in_first_10pct": 32
+    },
+    "cpt_u75": {
+      "urdu_share": 0.75,
+      "blocks": 800,
+      "urdu_tokens": 153600,
+      "english_tokens": 51200,
+      "urdu_blocks_in_first_10pct": 61
+    }
+  },
+  "urdu_train_stream": {
+    "documents_used": 167,
+    "tokens": 153600,
+    "words": 49484,
+    "tokens_per_word": 3.104,
+    "exhausted": false
+  },
+  "english_train_stream": {
+    "documents_used": 176,
+    "tokens": 102400,
+    "words": 79079,
+    "tokens_per_word": 1.295,
+    "exhausted": false
+  }
+}

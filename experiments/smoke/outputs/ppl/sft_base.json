@@ -1,0 +1,17 @@
+{
+  "model": "sft_base",
+  "path": "/Users/talal/Downloads/academics/llm-project/experiments/smoke/models/sft_base",
+  "split": "test",
+  "urdu": {
+    "ppl": 15.4054,
+    "nll": 2.73472,
+    "tokens": 16320,
+    "bits_per_byte": 1.46091
+  },
+  "english": {
+    "ppl": 26.3219,
+    "nll": 3.2704,
+    "tokens": 16320,
+    "bits_per_byte": 0.98507
+  }
+}

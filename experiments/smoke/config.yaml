@@ -1,0 +1,57 @@
+# Smoke test: the whole pipeline on a laptop in well under an hour.
+# Tiny budgets, so the numbers prove the plumbing, not the method.
+name: smoke
+description: End-to-end check of every script on a tiny budget (Apple M4, MPS).
+seed: 42
+data:
+  urdu:
+    kind: a1_drive
+    train_keep_percent: 1.0
+    max_heldout_docs: 300
+  english:
+    train_docs: 3000
+    heldout_docs: 400
+  sft:
+    urdu_instruct_max: 600
+    english_max: 300
+  seq_len: 256
+  cpt_train_tokens: 204800    # 800 blocks of 256
+  heldout_tokens: 16384
+  sft_val_size: 40
+  sft_max_tokens: 512
+cpt:
+  learning_rate: 2.0e-4
+  max_steps: 30
+  per_device_batch_size: 4
+  grad_accum: 2
+  eval_steps: 10
+  logging_steps: 5
+  eval_blocks: 16
+  save_steps: 1000
+  lora: {r: 16, alpha: 32}
+sft:
+  learning_rate: 1.0e-4
+  max_steps: 30
+  per_device_batch_size: 4
+  grad_accum: 2
+  eval_steps: 10
+  logging_steps: 5
+  save_steps: 1000
+  lora: {r: 16, alpha: 32}
+cpt_runs:
+  - {name: cpt_u50, urdu_share: 0.50}
+  - {name: cpt_u75, urdu_share: 0.75}
+sft_runs:
+  - {name: sft_cpt_u75, init: cpt_u75}
+  - {name: sft_base, init: base}
+eval:
+  ppl_models: [base, instruct, cpt_u50, cpt_u75, sft_cpt_u75, sft_base]
+  gen_models: [base, instruct, sft_cpt_u75, sft_base]
+  max_new_tokens: 64
+  gen_batch_size: 10
+report:
+  final_model: sft_cpt_u75
+  q2_cpt_sft: sft_cpt_u75
+  q2_direct_sft: sft_base
+quant:
+  gguf_types: [f16, q8_0, q4_k_m]
