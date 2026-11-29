@@ -2,7 +2,7 @@
 """
 extract_wikipedia.py - turn the Urdu Wikipedia XML dump into plain-text documents.
 
-    python scripts/extract_wikipedia.py data/raw/urwiki-latest-pages-articles.xml.bz2 data/raw/wiki_ur.jsonl
+    python -m wasl.corpus.extract_wikipedia data/raw/urwiki-latest-pages-articles.xml.bz2 data/raw/wiki_ur.jsonl
 
 Own wiki-markup stripper (no external wiki parser):
   * only namespace-0 articles, redirects skipped

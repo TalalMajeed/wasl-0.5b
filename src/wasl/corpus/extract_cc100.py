@@ -3,7 +3,7 @@
 extract_cc100.py - stream the CC-100 Urdu file (ur.txt.xz) and keep a
 deterministic hash-based sample of documents.
 
-    python scripts/extract_cc100.py data/raw/cc100_ur.txt.xz data/raw/cc100_ur.jsonl --keep-percent 12
+    python -m wasl.corpus.extract_cc100 data/raw/cc100_ur.txt.xz data/raw/cc100_ur.jsonl --keep-percent 12
 
 CC-100 format: one paragraph per line, documents separated by blank lines.
 A document is kept when  md5(doc) % 100 < keep_percent, so the sample covers

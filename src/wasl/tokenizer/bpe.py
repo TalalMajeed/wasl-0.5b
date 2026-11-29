@@ -2,7 +2,7 @@
 """
 bpe.py - byte-level Byte-Pair Encoding tokenizer written from scratch.
 
-    from bpe import BPETokenizer
+    from wasl.tokenizer.bpe import BPETokenizer
     tok = BPETokenizer()
     tok.train(text, vocab_size=50000, method="fast")      # or method="reference"
     ids = tok.encode("book")

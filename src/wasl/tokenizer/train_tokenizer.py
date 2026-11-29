@@ -2,8 +2,8 @@
 """
 train_tokenizer.py - train the byte-level BPE tokenizer on train.txt.
 
-    python train_tokenizer.py --input data/clean/train.txt --vocab-size 50000 \
-        --out tokenizer/urdu_bpe_50k.json --workers 10
+    python -m wasl.tokenizer.train_tokenizer --input data/clean/train.txt --vocab-size 50000 \
+        --out src/wasl/tokenizer/urdu_bpe_50k.json --workers 10
 
 Pre-token counting is parallelised over documents (the <|endoftext|> boundary
 is where the tokenizer itself splits, so this cannot change the result); the
@@ -15,8 +15,7 @@ import argparse, json, os, platform, subprocess, sys, time
 from collections import Counter
 from multiprocessing import Pool
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bpe import BPETokenizer, SPECIAL  # noqa: E402
+from wasl.tokenizer.bpe import BPETokenizer, SPECIAL  # noqa: E402
 
 _tok = BPETokenizer()
 
@@ -39,7 +38,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default="data/clean/train.txt")
     ap.add_argument("--vocab-size", type=int, default=50000)
-    ap.add_argument("--out", default="tokenizer/urdu_bpe_50k.json")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "urdu_bpe_50k.json"))
     ap.add_argument("--workers", type=int, default=max(1, os.cpu_count() - 2))
     ap.add_argument("--log", default="evidence/train_log.txt")
     args = ap.parse_args()

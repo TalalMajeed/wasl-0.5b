@@ -3,9 +3,9 @@
 collect_news.py - polite sitemap-driven collector for Urdu news sites.
 
 Usage:
-    python scripts/collect_news.py --site voa --target-mb 45 --workers 8
-    python scripts/collect_news.py --site ary --target-mb 25
-    python scripts/collect_news.py --site express --target-mb 25
+    python -m wasl.corpus.collect_news --site voa --target-mb 45 --workers 8
+    python -m wasl.corpus.collect_news --site ary --target-mb 25
+    python -m wasl.corpus.collect_news --site express --target-mb 25
 
 Every request is logged to  evidence/scrape_log_<site>.tsv
 (timestamp, url, status, bytes_of_text)  - this is the evidence of collection.
@@ -25,7 +25,8 @@ from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from wasl.paths import ROOT  # noqa: E402
+ROOT = str(ROOT)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NUST-CS417-corpus-bot/0.1; student project; contact via course)"}
 
 SITES = {

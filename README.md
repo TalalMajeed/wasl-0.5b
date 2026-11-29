@@ -18,6 +18,10 @@ run the real experiment on Colab, what is left). The spec is `submission/Semeste
 | `experiments/wasl-v1` (the real results) | configured, to run on a Colab GPU (`notebooks/colab_wasl.ipynb`) |
 | Weights on the Hub, technical report, phone app | after wasl-v1 |
 
+**Who does what.** Saad Khan runs every experiment, uploads the final weights to Google
+Drive for Talal, and runs the quantisation (`scripts/11_quantize.py`). Talal then builds
+and compiles the phone app and the on-device demo. Details in `CLAUDE.md` section 0.
+
 ## Layout
 
 | Path | What it is |
@@ -30,7 +34,7 @@ run the real experiment on Colab, what is left). The spec is `submission/Semeste
 | `experiments/<name>/{data,outputs,models}/` | What the scripts produced. Large files are git-ignored. |
 | `notebooks/colab_wasl.ipynb` | Runs the full experiment on a Colab GPU. |
 | `submission/` | The project specification, and later the report and slides. |
-| `assignment-reference/` | Assignment 01 (corpus collection and Urdu BPE tokenizer), kept as submitted. |
+| `src/wasl/corpus/`, `src/wasl/tokenizer/` | Assignment 01: corpus collection and cleaning, and our Urdu BPE tokenizer (see `src/wasl/tokenizer/A1_README.md`). |
 | `CLAUDE.md` | Hand-over and standing rules for people and coding agents. |
 
 ## Pipeline

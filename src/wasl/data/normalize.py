@@ -1,4 +1,4 @@
-# Copied unchanged from Assignment 01 (assignment-reference/normalize.py).
+# Assignment 01 Urdu normaliser, reused by the CPT and SFT cleaning steps.
 """
 normalize.py - Urdu Unicode normalisation (own implementation, no NLP library).
 

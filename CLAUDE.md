@@ -4,6 +4,19 @@ Read this whole file before touching the repository. It is the hand-over for
 whoever runs the experiments (Saad Khan, or Saad's coding agent) and the
 standing rules for anyone who changes the code.
 
+## 0. Who does what (read first)
+
+| Who | Owns |
+|---|---|
+| **Saad Khan** (GitHub `saadkhan10123`) | **Runs every experiment**: `wasl-v1` (section 6) and the extra experiments worth adding. Commits each experiment folder (config, run log, outputs, report.html). **Uploads the final weights to Google Drive** and shares the folder with Talal: the merged `sft_cpt_u75` model folder (Wasl-0.5B) and `cpt_u75`, as a zip each. **Runs the quantisation** (`scripts/11_quantize.py`, section 9) and uploads the GGUF files (f16, q8_0, q4_k_m, q4_0) to the same Drive folder. Uploads the weights to the Hugging Face Hub once Talal says go (section 8). |
+| **Muhammad Talal Majeed** (GitHub `TalalMajeed`) | Everything after the GGUF files are on Drive: the phone app (Flutter or similar) and its compilation, the on-device demo, and the final presentation. |
+| Both | The 4-6 page technical report (section 10) and the slides. |
+
+When Saad finishes, the hand-back to Talal is: a Drive link containing
+`Wasl-0.5B/` (merged HF model), `Wasl-0.5B-CPT/`, `gguf/*.gguf`, and the pushed
+`experiments/wasl-v1/` with its `report.html`. Saad: tell Talal the link and
+the commit hash.
+
 ## 1. What this project is
 
 CS-417 Large Language Models, NUST SEECS, semester group project.
@@ -26,8 +39,9 @@ experiments, publish the weights, write a 4-6 page report and give a live demo.
 
 **Extra goal from Talal (not in the spec, but required):** the final
 presentation and report must amaze the class. The planned showpiece is Wasl
-quantised to a ~400 MB GGUF running **offline on an iPhone** in a live demo,
-backed by a measured quantisation ablation (section 9).
+quantised to a ~400 MB GGUF running **offline on a phone** in a live demo,
+backed by a measured quantisation ablation (section 9). Saad produces the
+GGUF files; Talal builds the app.
 
 ## 2. The specification, mapped to this repository
 
@@ -46,7 +60,7 @@ backed by a measured quantisation ablation (section 9).
 | Deliverable 2: weights on the Hugging Face Hub | `scripts/10_publish_to_hub.py` | **to do** after wasl-v1 |
 | Deliverable 3: 4-6 page technical report | `submission/` (see section 10) | **to do** |
 | Deliverable 4: live demo (Gradio or Streamlit) | `scripts/12_launch_demo.py` | done (Gradio) |
-| Stretch: on-device phone demo | `scripts/11_quantize.py` + an iOS app (section 9) | quantise script written, untested; app **to do** |
+| Stretch: on-device phone demo | `scripts/11_quantize.py` (Saad) + a phone app (Talal), section 9 | quantise script written, untested; app is Talal's |
 
 ## 3. Repository layout and the rules that keep it clean
 
@@ -57,7 +71,11 @@ src/wasl/         all implementation
   paths.py        every path; scripts never build paths by hand
   runlog.py       step(): appends one line per script run to run_log.jsonl
   chat.py         Wasl's ChatML template and stop tokens
-  data/           download.py, clean.py, normalize.py (copied from A1), mix.py, sft.py
+  data/           download.py, clean.py, normalize.py (the A1 normaliser), mix.py, sft.py
+  corpus/         Assignment 01 corpus collection and cleaning (news scraper, Wikipedia
+                  and CC-100 extractors, A1 cleaner), DATA_CARD.md, drive_link.txt
+  tokenizer/      Assignment 01 Urdu byte-level BPE: bpe.py, train/encode/analyze,
+                  urdu_bpe_50k.json, A1_README.md (how A1 was built and reproduced)
   train/          common.py (precision, LoRA, merge), cpt.py, sft.py
   eval/           common.py, perplexity.py, generate.py, metrics.py, judge.py, prompts_v1.jsonl
   report/         build.py (the HTML report), svg.py (deterministic charts)
@@ -73,7 +91,6 @@ experiments/<name>/
   models/, checkpoints/   merged models and trainer checkpoints (ignored)
 notebooks/colab_wasl.ipynb   runs wasl-v1 on a Colab GPU
 submission/       spec PDF and, later, the report and slides
-assignment-reference/        Assignment 01 as submitted. NEVER edit it.
 data/raw/         shared raw downloads (ignored)
 ```
 
@@ -91,6 +108,9 @@ Rules:
   experiment folder, no clock reads, no randomness without a fixed seed, sorted
   keys. Rebuild with `scripts/09_build_report.py` after every change.
 - Keep numbering: new stages get the next free number (13, 14, ...).
+- Assignment 01 code lives in `src/wasl/corpus/`, `src/wasl/tokenizer/` and
+  `src/wasl/data/normalize.py`. Do not change its behaviour: the A1 corpus on
+  Drive was built with it, and the A1 tokenizer file must stay byte-identical.
 - No data, models, checkpoints, GGUF files or API keys in git.
 
 ## 4. Setup
@@ -136,7 +156,7 @@ MacBook Air M4 (16 GB, MPS).
 What each stage does, in detail:
 
 - **00 download.** Urdu: the cleaned A1 `train/val/test.txt` from the shared
-  Drive folder (link in `assignment-reference/link.txt`; `gdown` lists the
+  Drive folder (link in `src/wasl/corpus/drive_link.txt`; `gdown` lists the
   folder and fetches the three text files). Fallback `urdu.kind: hf_wikipedia`
   uses `wikimedia/wikipedia` `20231101.ur`. English: the first
   `train_docs + heldout_docs` documents of `HuggingFaceFW/fineweb`
@@ -284,10 +304,11 @@ Plan (agreed with Talal as the "amaze the class" element):
    script comes from a clone of github.com/ggml-org/llama.cpp at `~/llama.cpp`
    or `LLAMA_CPP_DIR`; the script prints the clone command if it is missing).
    **Not yet run end to end.**
-2. An iOS app (SwiftUI + llama.cpp's xcframework) that bundles the q4_k_m
-   GGUF (~400 MB) and chats fully offline, Urdu right-to-left in Nastaliq.
-   Talal's Mac has Xcode 27.2 and iPhone simulators. **Not yet built**; it
-   will live in `apps/ios/` as stage 13.
+   **Saad runs this step** and uploads the GGUF files and
+   `experiments/wasl-v1/outputs/quant/results.json` (committed) with the weights.
+2. **Talal builds the phone app** (Flutter or similar, with llama.cpp bindings)
+   that bundles the q4_k_m GGUF (~400 MB) and chats fully offline, Urdu
+   right-to-left in Nastaliq, and compiles it. Not Saad's job; do not build it.
 3. In the report and slides: a quantisation table (size, PPL, tokens/s per
    level) and a live demo with the phone in aeroplane mode.
 
@@ -339,8 +360,8 @@ Plan (agreed with Talal as the "amaze the class" element):
 
 ## 13. Git
 
-- Remote: `git@github.com:TalalMajeed/wasl-0.5b.git` (private). Saad is added
-  as a collaborator by Talal.
+- Remote: `git@github.com:TalalMajeed/wasl-0.5b.git` (private). Saad
+  (`saadkhan10123`) is a collaborator, added by Talal.
 - Branch for work: `exp/<name>` or `feat/<slug>`; merge to `main` by PR.
 - Never commit data, models, checkpoints, GGUF files, `.env` or keys. The
   `.gitignore` already covers them; check `git status` before committing.

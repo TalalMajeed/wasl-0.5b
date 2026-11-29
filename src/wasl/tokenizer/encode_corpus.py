@@ -3,7 +3,7 @@
 encode_corpus.py - encode train.txt / val.txt with the trained tokenizer and
 save the ids as flat uint16 NumPy arrays (train.bin, val.bin).
 
-    python encode_corpus.py --tokenizer tokenizer/urdu_bpe_50k.json \
+    python -m wasl.tokenizer.encode_corpus --tokenizer src/wasl/tokenizer/urdu_bpe_50k.json \
         --inputs data/clean/train.txt data/clean/val.txt --out-dir data/clean --workers 10
 
 The ids are exactly tokenizer.encode(file_text): every document is followed
@@ -15,8 +15,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bpe import BPETokenizer, SPECIAL, SPECIAL_ID  # noqa: E402
+from wasl.tokenizer.bpe import BPETokenizer, SPECIAL, SPECIAL_ID  # noqa: E402
 
 _tok = None
 
@@ -33,7 +32,7 @@ def encode_chunk(chunk):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tokenizer", default="tokenizer/urdu_bpe_50k.json")
+    ap.add_argument("--tokenizer", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "urdu_bpe_50k.json"))
     ap.add_argument("--inputs", nargs="+", default=["data/clean/train.txt", "data/clean/val.txt"])
     ap.add_argument("--out-dir", default="data/clean")
     ap.add_argument("--workers", type=int, default=max(1, os.cpu_count() - 2))

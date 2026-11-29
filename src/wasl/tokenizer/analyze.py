@@ -2,7 +2,7 @@
 """
 analyze.py - Part C analysis of the trained tokenizer.
 
-    python scripts/analyze.py --tokenizer tokenizer/urdu_bpe_50k.json \
+    python -m wasl.tokenizer.analyze --tokenizer src/wasl/tokenizer/urdu_bpe_50k.json \
         --train data/clean/train.txt --test data/clean/test.txt --out report/analysis
 
 Writes analysis.json plus PNG plots for tokenizer analysis.
@@ -15,9 +15,9 @@ from collections import Counter
 import numpy as np
 import regex
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from bpe import BPETokenizer, SPECIAL  # noqa: E402
+from wasl.paths import ROOT  # noqa: E402
+ROOT = str(ROOT)
+from wasl.tokenizer.bpe import BPETokenizer, SPECIAL  # noqa: E402
 
 # ------------------------------------------------------------ seven hand-picked inputs
 INPUTS = {
@@ -80,7 +80,7 @@ def token_kind(tok, i):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tokenizer", default=os.path.join(ROOT, "tokenizer", "urdu_bpe_50k.json"))
+    ap.add_argument("--tokenizer", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "urdu_bpe_50k.json"))
     ap.add_argument("--train", default=os.path.join(ROOT, "data", "clean", "train.txt"))
     ap.add_argument("--test", default=os.path.join(ROOT, "data", "clean", "test.txt"))
     ap.add_argument("--out", default=os.path.join(ROOT, "report", "analysis"))
@@ -192,7 +192,7 @@ def main():
                     "pieces": [tok.token_str(i) for i in ids][:60]}
     res["bad_inputs"] = bad
     # same inputs after normalisation (shows the fix for the code-point cases)
-    from normalize import normalize
+    from wasl.data.normalize import normalize
     res["bad_inputs_normalized"] = {k: {"tokens": len(tok.encode(normalize(v["text"]))), "words": n_words(normalize(v["text"]))} for k, v in bad.items()}
 
     # lossless check on test documents

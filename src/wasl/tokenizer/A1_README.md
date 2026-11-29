@@ -1,3 +1,10 @@
+> **Where Assignment 01 lives now.** It was folded into this repository's `src/`:
+> corpus collection and cleaning in `src/wasl/corpus/` (with `DATA_CARD.md` and the Drive link in
+> `drive_link.txt`), the normaliser in `src/wasl/data/normalize.py`, the BPE tokenizer and its
+> training, encoding and analysis code in `src/wasl/tokenizer/`, and the submitted report in
+> `submission/assignment-01-report.pdf`. Commands below use those paths. `scripts/check_fast_vs_reference.py`
+> was not part of the submitted archive. The table further down describes the archive as submitted.
+
 # CS 417 (LLM) — Assignment 1: Urdu byte-level BPE tokenizer from scratch
 
 **Muhammad Talal Majeed (CMS 481401) · Saad Khan (CMS 457796)** — NUST SEECS, Spring 2026
@@ -16,7 +23,7 @@
 | `scripts/clean_corpus.py` | normalise → language filter → boilerplate/duplicate removal → 98/1/1 split by document |
 | `scripts/check_fast_vs_reference.py` | proves the fast trainer learns the same merges as the reference trainer |
 | `scripts/analyze.py` | Part C tokenizer analysis and comparison plots |
-| `tokenizer/urdu_bpe_50k.json` | **the tokenizer**: 49,743 merges in order (`merges`, as id pairs; `merges_text` decoded), full vocab, pre-tokenisation pattern |
+| `src/wasl/tokenizer/urdu_bpe_50k.json` | **the tokenizer**: 49,743 merges in order (`merges`, as id pairs; `merges_text` decoded), full vocab, pre-tokenisation pattern |
 | `DATA_CARD.md` | data card |
 | `report.pdf` | the final report |
 
@@ -36,12 +43,11 @@ mkdir -p data/external && curl -L -o data/external/xlm-roberta-base.tokenizer.js
 ## Rebuild the tokenizer from train.txt (the exact commands used)
 
 ```bash
-cd Assignment1_UrduBPE
-python train_tokenizer.py --input data/clean/train.txt --vocab-size 50000 --out tokenizer/urdu_bpe_50k.json --workers 10
-python encode_corpus.py --tokenizer tokenizer/urdu_bpe_50k.json --inputs data/clean/train.txt data/clean/val.txt --out-dir data/clean --workers 10
+python -m wasl.tokenizer.train_tokenizer --input data/clean/train.txt --vocab-size 50000 --out src/wasl/tokenizer/urdu_bpe_50k.json --workers 10
+python -m wasl.tokenizer.encode_corpus --tokenizer src/wasl/tokenizer/urdu_bpe_50k.json --inputs data/clean/train.txt data/clean/val.txt --out-dir data/clean --workers 10
 ```
 
-Training is deterministic (ties broken by the greater pair as a tuple of bytes), so re-running reproduces `tokenizer/urdu_bpe_50k.json` byte for byte.
+Training is deterministic (ties broken by the greater pair as a tuple of bytes), so re-running reproduces `src/wasl/tokenizer/urdu_bpe_50k.json` byte for byte.
 
 ## Rebuild the corpus from scratch (Part A)
 
@@ -50,29 +56,29 @@ Training is deterministic (ties broken by the greater pair as a tuple of bytes),
 curl -L -o data/raw/urwiki-latest-pages-articles.xml.bz2 https://dumps.wikimedia.org/urwiki/latest/urwiki-latest-pages-articles.xml.bz2
 curl -L -o data/raw/urwikisource-latest-pages-articles.xml.bz2 https://dumps.wikimedia.org/urwikisource/latest/urwikisource-latest-pages-articles.xml.bz2
 curl -L -o data/raw/cc100_ur.txt.xz https://data.statmt.org/cc-100/ur.txt.xz
-python scripts/extract_wikipedia.py data/raw/urwiki-latest-pages-articles.xml.bz2 data/raw/wiki_ur.jsonl
-python scripts/extract_wikipedia.py data/raw/urwikisource-latest-pages-articles.xml.bz2 data/raw/wikisource_ur.jsonl
-python scripts/extract_cc100.py data/raw/cc100_ur.txt.xz data/raw/cc100_ur.jsonl --keep-percent 12
-python scripts/collect_news.py --site voa --target-mb 45 --workers 8
-python scripts/collect_news.py --site ary --target-mb 25 --workers 8
+python -m wasl.corpus.extract_wikipedia data/raw/urwiki-latest-pages-articles.xml.bz2 data/raw/wiki_ur.jsonl
+python -m wasl.corpus.extract_wikipedia data/raw/urwikisource-latest-pages-articles.xml.bz2 data/raw/wikisource_ur.jsonl
+python -m wasl.corpus.extract_cc100 data/raw/cc100_ur.txt.xz data/raw/cc100_ur.jsonl --keep-percent 12
+python -m wasl.corpus.collect_news --site voa --target-mb 45 --workers 8
+python -m wasl.corpus.collect_news --site ary --target-mb 25 --workers 8
 # 2. clean + split  (writes data/clean/{train,val,test}.txt and evidence/clean_stats.json)
-python scripts/clean_corpus.py
+python -m wasl.corpus.clean_corpus
 ```
 
 ## Checks and analysis (Parts B and C)
 
 ```bash
-python normalize.py                       # normaliser self-test
-python bpe.py                             # lossless + toy-corpus sanity checks
+python -m wasl.data.normalize                       # normaliser self-test
+python -m wasl.tokenizer.bpe                             # lossless + toy-corpus sanity checks
 python scripts/check_fast_vs_reference.py data/clean/sample_1mb.txt 2000   # identical merges, 1 MB sample
-python scripts/analyze.py --tokenizer tokenizer/urdu_bpe_50k.json --train data/clean/train.txt --test data/clean/test.txt --out analysis
+python -m wasl.tokenizer.analyze --tokenizer src/wasl/tokenizer/urdu_bpe_50k.json --train data/clean/train.txt --test data/clean/test.txt --out analysis
 ```
 
 ## Using the tokenizer
 
 ```python
-from bpe import BPETokenizer
-tok = BPETokenizer.load("tokenizer/urdu_bpe_50k.json")
+from wasl.tokenizer.bpe import BPETokenizer
+tok = BPETokenizer.load("src/wasl/tokenizer/urdu_bpe_50k.json")
 ids = tok.encode("پاکستان کی قومی زبان اردو ہے۔")      # -> 7 ids
 assert tok.decode(ids) == "پاکستان کی قومی زبان اردو ہے۔"
 ```

@@ -3,7 +3,7 @@
 clean_corpus.py - cleaning pipeline: normalise, language-filter, de-duplicate,
 split by document (98/1/1, seed 42) and write train/val/test with <|endoftext|>.
 
-    python scripts/clean_corpus.py --out data/clean --stats evidence/clean_stats.json
+    python -m wasl.corpus.clean_corpus --out data/clean --stats evidence/clean_stats.json
 
 Steps (counted separately so the data card can report how much each removed):
   1. extract plain text   - done by the collection scripts (JSONL input here)
@@ -19,9 +19,9 @@ Steps (counted separately so the data card can report how much each removed):
 import argparse, hashlib, json, os, random, re, sys, unicodedata
 from collections import defaultdict
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from normalize import normalize  # noqa: E402
+from wasl.paths import ROOT  # noqa: E402
+ROOT = str(ROOT)
+from wasl.data.normalize import normalize  # noqa: E402
 
 SOURCES = [  # name, file, keep_fraction (deterministic hash sub-sampling), genre
     ("urwiki", "wiki_ur.jsonl", 1.0, "encyclopedia"),
