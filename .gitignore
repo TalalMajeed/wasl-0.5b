@@ -14,3 +14,6 @@ experiments/*/outputs/quant/*.txt
 *.safetensors
 *.gguf
 src/*.egg-info/
+
+# Result archives received from teammates (large, not tracked)
+results/

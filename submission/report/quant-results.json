@@ -1,0 +1,38 @@
+{
+  "model": "sft_cpt_u75",
+  "device": "mps:arm64",
+  "variants": [
+    {
+      "type": "f16",
+      "file": "sft_cpt_u75-f16.gguf",
+      "size_mb": 994.2,
+      "urdu_ppl": 6.4122,
+      "english_ppl": 19.9692,
+      "tokens_per_s": 92.0
+    },
+    {
+      "type": "q8_0",
+      "file": "sft_cpt_u75-q8_0.gguf",
+      "size_mb": 531.1,
+      "urdu_ppl": 6.4208,
+      "english_ppl": 19.9771,
+      "tokens_per_s": 118.3
+    },
+    {
+      "type": "q4_k_m",
+      "file": "sft_cpt_u75-q4_k_m.gguf",
+      "size_mb": 397.8,
+      "urdu_ppl": 6.5899,
+      "english_ppl": 20.4192,
+      "tokens_per_s": 150.4
+    },
+    {
+      "type": "q4_0",
+      "file": "sft_cpt_u75-q4_0.gguf",
+      "size_mb": 352.2,
+      "urdu_ppl": 7.3663,
+      "english_ppl": 22.3631,
+      "tokens_per_s": 190.5
+    }
+  ]
+}
