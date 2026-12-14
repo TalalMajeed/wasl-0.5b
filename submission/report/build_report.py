@@ -244,6 +244,8 @@ B(f"Both fine-tuned models answer in the right language 60 of 60 times and trans
   "on the judge but has lower Urdu perplexity and fewer hallucinations (Question 2).")
 B(f"The q4_k_m build is {q4['size_mb']:.0f} MB ({f16['size_mb'] / q4['size_mb']:.1f}x smaller than f16) and generates "
   f"{q4['tokens_per_s']:.0f} tokens/s on an Apple M4.")
+B("**Links: **weights at huggingface.co/TalalCoder/Wasl-0.5B (and -CPT, -GGUF); live demo, running the 4-bit "
+  "model in the browser, at huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo.")
 
 H("2. Problem and Approach:")
 P("Compact open models handle English well but Urdu poorly. The goal is a 0.5B model that speaks Urdu fluently without "
@@ -338,7 +340,9 @@ P(f"q4_k_m keeps Urdu perplexity within {(q4['urdu_ppl'] / f16['urdu_ppl'] - 1) 
   f"{q4['size_mb'] / f16['size_mb'] * 100:.0f}% of the size, so the Flutter app in **mobile/** bundles it and runs it "
   "through llamadart (Dart bindings for llama.cpp) with the evaluation's prompt and decoding. Task modes add the fixed "
   "instruction, so the user types only the text, and each message is answered on its own, since earlier turns made the "
-  "model drift. The app makes no network calls and works in aeroplane mode (Figure 4).")
+  "model drift. The app makes no network calls and works in aeroplane mode (Figure 4). The same interface is "
+  "published as the live demo, a static Hugging Face Space that runs the q4_k_m file in the browser through wllama "
+  "(llama.cpp compiled to WebAssembly) at about 65 tokens/s.")
 FIG(APP_FIGS[1][0] if len(APP_FIGS) > 1 else "app-screens.png",
     "Wasl running offline in the iOS simulator: suggested prompts (left) and Urdu to English mode (right)", 4.4)
 

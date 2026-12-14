@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasl-0.5B demo</title>
+<style>
+  :root { --sky:#3A9FE0; --tint:#E6F2FB; --ink:#1C1C1E; --muted:#8A8A8E; --grey:#F0F0F2; --line:#E9E9EC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+  .app { max-width: 760px; margin: 0 auto; height: 100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); }
+  .avatar { width:44px; height:44px; border-radius:50%; background:var(--sky); color:#fff; display:grid; place-items:center; font-weight:700; font-size:20px; flex:none; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  #status { font-size:13px; color:var(--muted); }
+  #status.ready { color:var(--sky); }
+  header a { margin-left:auto; font-size:13px; color:var(--sky); text-decoration:none; }
+  main { flex:1; overflow-y:auto; padding:16px; }
+  .intro { text-align:center; padding:12px 8px 4px; color:var(--muted); font-size:15px; line-height:1.45; }
+  .intro h2 { color:var(--ink); margin:10px 0 6px; font-size:24px; }
+  .bar { height:4px; background:var(--grey); border-radius:4px; overflow:hidden; margin:14px auto 0; max-width:320px; }
+  .bar div { height:100%; width:0; background:var(--sky); transition:width .2s; }
+  .samples { margin-top:22px; }
+  .samples h3 { font-size:18px; margin:0 0 6px 4px; }
+  .sample { display:flex; align-items:center; gap:14px; padding:10px 4px; border-radius:12px; cursor:pointer; }
+  .sample:hover { background:var(--grey); }
+  .sample .ic { width:42px; height:42px; border-radius:50%; background:var(--tint); color:var(--sky); display:grid; place-items:center; font-weight:700; flex:none; font-size:15px; }
+  .sample .t { font-weight:500; }
+  .sample .p { color:var(--muted); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sample > div:last-child { min-width:0; }
+  .msg { max-width:75%; padding:10px 14px 8px; border-radius:16px; margin-bottom:10px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; }
+  .user { margin-left:auto; background:var(--sky); color:#fff; }
+  .bot { background:var(--grey); }
+  .mode { font-size:11.5px; font-weight:600; opacity:.85; margin-bottom:4px; text-align:right; }
+  .meta { font-size:11px; color:var(--muted); text-align:right; margin-top:4px; }
+  .user .meta { color:rgba(255,255,255,.8); }
+  [dir=rtl] { font-family: "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; font-size:17px; }
+  footer { padding:8px 12px 14px; }
+  .modes { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; }
+  .chip { border:0; background:var(--grey); color:var(--ink); border-radius:18px; padding:8px 13px; font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
+  .chip.on { background:var(--sky); color:#fff; }
+  .composer { display:flex; align-items:center; background:var(--tint); border-radius:16px; padding:4px 6px 4px 16px; }
+  .composer textarea { flex:1; border:0; background:transparent; resize:none; font:inherit; font-size:16px; padding:11px 0; outline:none; color:var(--ink); max-height:140px; }
+  .composer button { border:0; background:transparent; color:var(--sky); font-size:15px; font-weight:600; cursor:pointer; padding:10px 12px; }
+  .composer button:disabled { color:var(--muted); opacity:.6; cursor:default; }
+  .note { font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="avatar">W</div>
+    <div><h1>Wasl</h1><div id="status">Not loaded</div></div>
+    <a href="https://huggingface.co/TalalCoder/Wasl-0.5B" target="_blank" rel="noopener">Model card</a>
+  </header>
+  <main id="log">
+    <div class="intro" id="intro">
+      <div class="avatar" style="margin:0 auto;width:64px;height:64px;font-size:28px">W</div>
+      <h2>Wasl-0.5B</h2>
+      A bilingual Urdu and English assistant, running entirely in your browser with llama.cpp (WebAssembly).<br>
+      The first visit downloads the 398 MB 4-bit model; after that it is cached.
+      <div class="bar"><div id="bar"></div></div>
+      <div class="samples" id="samples"><h3>Try asking</h3></div>
+    </div>
+  </main>
+  <footer>
+    <div class="modes" id="modes"></div>
+    <div class="composer">
+      <textarea id="inp" rows="1" placeholder="Type your message"></textarea>
+      <button id="send" disabled>Send</button>
+    </div>
+    <div class="note">CS-417 Large Language Models, NUST SEECS. A 0.5B model can state wrong facts; translation and short questions work best.</div>
+  </footer>
+</div>
+<script type="module">
+import { Wllama } from './wllama/index.js';
+
+const MODEL_URL = 'https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF/resolve/main/wasl-0.5b-q4_k_m.gguf';
+// Same fixed instructions the model was fine-tuned and evaluated with (and the phone app uses).
+const MODES = [
+  { label: 'Chat', ins: '', hint: 'Type your message' },
+  { label: 'English → Urdu', ins: 'Translate into Urdu: ', hint: 'English text to translate' },
+  { label: 'Urdu → English', ins: 'درج ذیل جملے کا انگریزی میں ترجمہ کریں: ', hint: 'اردو متن یہاں لکھیں' },
+  { label: 'Summarise', ins: 'Summarize in one sentence: ', hint: 'Paste text to summarise' },
+];
+const SAMPLES = [
+  [2, 'لاہور اپنے کھانوں کے لیے مشہور ہے۔'],
+  [1, 'The weather is very pleasant today.'],
+  [3, 'The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people.'],
+  [0, 'What is machine learning? Answer in one sentence.', 'Explain'],
+  [0, 'What is the capital of Pakistan?', 'Quick fact'],
+  [2, 'آج بارش ہو رہی ہے۔'],
+];
+
+const $ = (id) => document.getElementById(id);
+const isUrdu = (s) => { let a = 0, l = 0; for (const c of s) { if (/\p{L}/u.test(c)) { l++; if (/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(c)) a++; } } return l > 0 && a / l >= 0.5; };
+const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+let mode = 0, busy = false, ready = false;
+
+function renderModes() {
+  $('modes').innerHTML = '';
+  MODES.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (i === mode ? ' on' : '');
+    b.textContent = m.label;
+    b.onclick = () => { mode = i; renderModes(); };
+    $('modes').append(b);
+  });
+  $('inp').placeholder = MODES[mode].hint;
+  $('inp').dir = isUrdu(MODES[mode].hint) ? 'rtl' : 'auto';
+}
+renderModes();
+
+for (const [mi, text, label] of SAMPLES) {
+  const d = document.createElement('div');
+  d.className = 'sample';
+  d.innerHTML = `<div class="ic">${mi === 0 ? '?' : mi === 3 ? '≡' : 'A'}</div><div><div class="t"></div><div class="p"></div></div>`;
+  d.querySelector('.t').textContent = label || MODES[mi].label;
+  const p = d.querySelector('.p'); p.textContent = text; if (isUrdu(text)) p.dir = 'rtl';
+  d.onclick = () => { mode = mi; renderModes(); send(text); };
+  $('samples').append(d);
+}
+
+function bubble(cls, text, modeLabel) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  if (modeLabel) { const m = document.createElement('div'); m.className = 'mode'; m.textContent = modeLabel; d.append(m); }
+  const t = document.createElement('div'); t.textContent = text; d.append(t);
+  const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = clock(); d.append(meta);
+  $('log').append(d); $('log').scrollTop = $('log').scrollHeight;
+  return { d, t, meta };
+}
+
+const wllama = new Wllama({ default: './wllama/wllama.wasm' });
+async function load() {
+  $('status').textContent = 'Downloading model…';
+  try {
+    await wllama.loadModelFromUrl(MODEL_URL, {
+      n_ctx: 2048,
+      progressCallback: ({ loaded, total }) => {
+        const pct = total ? Math.round(loaded / total * 100) : 0;
+        $('bar').style.width = pct + '%';
+        $('status').textContent = `Downloading model… ${pct}%`;
+      },
+    });
+    ready = true;
+    $('status').textContent = 'Running in your browser · offline after load';
+    $('status').className = 'ready';
+    $('bar').parentElement.style.display = 'none';
+    $('send').disabled = false;
+  } catch (e) {
+    $('status').textContent = 'Could not load the model: ' + e.message;
+  }
+}
+load();
+
+async function send(preset) {
+  const text = (preset ?? $('inp').value).trim();
+  if (!text || busy || !ready) return;
+  $('inp').value = '';
+  $('intro').style.display = 'none';
+  const m = MODES[mode];
+  const u = bubble('user', text, m.ins ? m.label : '');
+  if (isUrdu(text)) u.t.dir = 'rtl';
+  const b = bubble('bot', '…');
+  busy = true; $('send').disabled = true;
+  let out = '', n = 0, t0 = 0;
+  try {
+    // Each message on its own, as in the evaluation: the model was trained on single turns.
+    const stream = await wllama.createChatCompletion({
+      messages: [{ role: 'user', content: m.ins + text }],
+      max_tokens: 256, temperature: 0, repeat_penalty: 1.1, stream: true,
+    });
+    for await (const chunk of stream) {
+      const piece = chunk.choices?.[0]?.delta?.content ?? '';
+      if (!piece) continue;
+      if (!t0) t0 = performance.now();
+      n++; out += piece;
+      b.t.textContent = out; b.t.dir = isUrdu(out) ? 'rtl' : 'auto';
+      $('log').scrollTop = $('log').scrollHeight;
+    }
+    const secs = (performance.now() - t0) / 1000;
+    b.meta.textContent = (n > 4 && secs > 0 ? `${Math.round((n - 1) / secs)} tok/s · ` : '') + clock();
+  } catch (e) {
+    b.t.textContent = 'Error: ' + e.message;
+  } finally {
+    b.t.textContent = out.trim() || b.t.textContent;
+    busy = false; $('send').disabled = false;
+  }
+}
+$('send').onclick = () => send();
+$('inp').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+</script>
+</body>
+</html>
