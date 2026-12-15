@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import docx
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.shared import Emu
 from docx.table import Table
@@ -34,7 +35,8 @@ rank = json.loads((EXP / "wasl-v1-six-models/ranking.json").read_text())
 R = rank["models"]
 clean = json.loads((STOP.parent / "wasl-v1/data/clean/clean_stats.json").read_text())
 sft_stats = json.loads((STOP.parent / "wasl-v1/data/sft/sft_stats.json").read_text())
-quant = json.loads((STOP / "outputs/quant/results.json").read_text())
+quant = json.loads(Path(__file__).with_name("quant-results.json").read_text())
+mac_f16 = json.loads((EXP / "mac-translation-baseline/baseline-f16.json").read_text())
 qv = {v["type"]: v for v in quant["variants"]}
 APP_FIGS = [(f, c) for f, c in [
     ("term-quant.png", "Terminal: llama-bench generation speed of the four GGUF builds on the Apple M4"),
@@ -115,7 +117,16 @@ def P(text):
 
 def B(text, level=0):
     _fill(e := copy.deepcopy(EX["b1" if level else "b0"]), text)
-    add(e)
+    return add(e)
+
+
+def add_link(paragraph, label, url):
+    relationship = d.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = paragraph.makeelement(qn("w:hyperlink"), {qn("r:id"): relationship})
+    _run(hyperlink, label)
+    properties = hyperlink[0][0]
+    properties.append(properties.makeelement(qn("w:u"), {qn("w:val"): "single"}))
+    paragraph.append(hyperlink)
 
 
 def GAP():
@@ -217,7 +228,7 @@ for i, (a, b) in enumerate(rows):
 members._tbl.remove(members.rows[3]._tr)
 info = Table(els[14], d)
 for i, (a, b) in enumerate([("Course", "CS-417 Large Language Models"), ("Instructor", "Dr Naima Iltaf"),
-                            ("Project", "Wasl-0.5B (Semester Project)"), ("Date", "14th December 2026"),
+                            ("Project", "Wasl-0.5B (Semester Project)"), ("Date", "15 December 2026"),
                             ("Semester", "Fall 2026")]):
     for cell, val in zip(info.rows[i].cells, (a, b)):
         set_text(cell.paragraphs[0]._p, val)
@@ -229,23 +240,26 @@ set_text(body[-1], "CS-417 Large Language Models, Semester Project, NUST SEECS")
 
 # ---------------------------------------------------------------- content
 u, e_ = "urdu", "english"
-q4 = qv["q4_k_m"]
 f16 = qv["f16"]
 H("1. Executive Summary:")
 P("**Wasl-0.5B** (وصل, \"connection\") is a bilingual Urdu-English assistant built from **Qwen2.5-0.5B** by "
   "**continual pre-training (CPT)** on the Assignment 1 Urdu corpus with an English replay buffer, then **supervised "
   "fine-tuning (SFT)** on Urdu and English instructions in ChatML. Training used LoRA (r = 64) on a free Colab T4. "
-  "The final model is quantised to 4 bits and runs offline in a Flutter phone app.")
+  "The browser and Flutter demo builds use the 994 MB FP16 GGUF.")
 B(f"Urdu test perplexity fell from {ppl['base'][u]['ppl']:.2f} to {ppl['cpt_u75'][u]['ppl']:.2f} after CPT at 75% Urdu, "
   f"with English unchanged ({ppl['base'][e_]['ppl']:.2f} → {ppl['cpt_u75'][e_]['ppl']:.2f}).")
 B("More Urdu in CPT improves Urdu but costs English; 75% Urdu is the best trade-off (Question 1).")
 B(f"Both fine-tuned models answer in the right language 60 of 60 times and translate far better than "
   f"Qwen2.5-0.5B-Instruct (chrF {chrf('sft_cpt_u75'):.1f} versus {chrf('instruct'):.1f}). CPT then SFT ties direct SFT "
   "on the judge but has lower Urdu perplexity and fewer hallucinations (Question 2).")
-B(f"The q4_k_m build is {q4['size_mb']:.0f} MB ({f16['size_mb'] / q4['size_mb']:.1f}x smaller than f16) and generates "
-  f"{q4['tokens_per_s']:.0f} tokens/s on an Apple M4.")
-B("**Links: **weights at huggingface.co/TalalCoder/Wasl-0.5B (and -CPT, -GGUF); live demo, running the 4-bit "
-  "model in the browser, at huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo.")
+B(f"The FP16 build measured {f16['tokens_per_s']:.0f} tokens/s in llama-bench on an Apple M4. "
+  "Local Chrome passed all four presentation prompts with FP16.")
+links = B("**Links: **")
+add_link(links, "Weights and adapters", "https://huggingface.co/SadCan")
+_run(links, " · ")
+add_link(links, "Hosted demo", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo")
+_run(links, " · ")
+add_link(links, "Google Drive submission", "https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ")
 
 H("2. Problem and Approach:")
 P("Compact open models handle English well but Urdu poorly. The goal is a 0.5B model that speaks Urdu fluently without "
@@ -331,41 +345,41 @@ B("**Forgetting **is limited: English perplexity rose 4.8% after SFT and English
   "English summaries trail Instruct (3.7 versus 5.8).")
 
 H("7. On-Device Deployment:")
-P("The merged model was converted to GGUF with llama.cpp and quantised. Perplexity here uses llama.cpp's own windowing "
-  "(comparable across levels, not with Section 5); speed is from llama-bench on the Apple M4.")
+P("The merged model was exported as FP16 GGUF with llama.cpp. Lower precision builds were tested for comparison. "
+  "Perplexities share the same llama.cpp windowing. Speeds are from llama-bench on the Apple M4.")
 TABLE([["Level", "Size (MB)", "Urdu PPL", "English PPL", "Tokens/s"]] +
       [[v["type"].upper(), f"{v['size_mb']:.0f}", f"{v['urdu_ppl']:.2f}", f"{v['english_ppl']:.2f}", f"{v['tokens_per_s']:.0f}"]
        for v in quant["variants"]], [2000, 2000, 2000, 2080, 2000])
-P(f"q4_k_m keeps Urdu perplexity within {(q4['urdu_ppl'] / f16['urdu_ppl'] - 1) * 100:.1f}% of f16 at "
-  f"{q4['size_mb'] / f16['size_mb'] * 100:.0f}% of the size, so the Flutter app in **mobile/** bundles it and runs it "
-  "through llamadart (Dart bindings for llama.cpp) with the evaluation's prompt and decoding. Task modes add the fixed "
-  "instruction, so the user types only the text, and each message is answered on its own, since earlier turns made the "
-  "model drift. The app makes no network calls and works in aeroplane mode (Figure 4). The same interface is "
-  "published as the live demo, a static Hugging Face Space that runs the q4_k_m file in the browser through wllama "
-  "(llama.cpp compiled to WebAssembly) at about 65 tokens/s.")
+browser = mac_f16["summary"]["browser"]
+P(f"The Flutter app in **mobile/** bundles the {f16['size_mb']:.0f} MB FP16 model for offline use through "
+  f"llamadart. In local Chrome with Wllama, FP16 stopped naturally on all 20 translation cases. Mean sentence "
+  f"chrF was {browser['English → Urdu']['mean_sentence_chrf']:.2f} for English to Urdu and "
+  f"{browser['Urdu → English']['mean_sentence_chrf']:.2f} for Urdu to English. The hosted browser demo is "
+  "awaiting the FP16 deployment, and the phone build awaits a physical-device test.")
 FIG(APP_FIGS[1][0] if len(APP_FIGS) > 1 else "app-screens.png",
-    "Wasl running offline in the iOS simulator: suggested prompts (left) and Urdu to English mode (right)", 4.4)
+    "Earlier Q4 build in the iOS simulator: suggested prompts (left) and Urdu to English mode (right)", 4.4)
 
 H("8. Limitations:")
 P("60 judge prompts give wide intervals (about ±0.5) and one seed was trained per model; the CPT budget was small and "
-  "Urdu loss was still falling; the model is often wrong on facts; it handles single turns only; and speed was measured "
-  "on a laptop and the simulator's CPU, not yet on a phone with Metal.")
+  "Urdu loss was still falling. The model can make factual errors and handles single turns only. The earlier Q4 build "
+  "ran in the iOS simulator. FP16 speed and memory use on a physical phone remain unmeasured.")
 
 H("9. Contribution Table:")
 TABLE([["Member", "Implementation", "Experiments", "Analysis", "Documentation"],
        ["Muhammad Talal Majeed (481401)", "Pipeline scripts, evaluation and report code, Flutter phone app",
         "Quantisation and on-device measurements", "Quantisation trade-off, app demo", "README, hand-over, this report"],
        ["Saad Khan (457796)", "Stop-token repair, LoRA pilots (scripts 13 to 18)",
-        "All CPT and SFT runs on Colab, judge evaluation, six-model benchmark", "Question 1 and 2 results, failure cases",
-        "Experiment reports, project hand-over"]],
+        "Colab training, judge evaluation, six-model benchmark, Mac scorecard", "Question 1 and 2 results, failure cases",
+        "Experiment reports, handover, Hub releases"]],
       [2300, 2100, 2100, 1800, 1780])
 
 H("10. AI Use and Conclusion:")
-P("An AI assistant (Claude, by Anthropic) helped write the code, the phone app and drafts of this report, and Claude "
-  "Sonnet 5.5 served as the blind judge; every number comes from the experiment files and both members reviewed the "
-  "text. Wasl-0.5B shows that a 0.5B model can become a usable bilingual assistant on a free GPU: CPT with 25% English "
-  "replay more than halves Urdu perplexity without hurting English, SFT gives the right language every time, and a 4-bit "
-  "build runs offline on a phone. Factual accuracy remains the open problem.")
+P("Claude helped write the code, phone app and original report. Claude Sonnet 5.5 served as the blind judge. Codex "
+  "helped run the Mac scorecard and update the deployment documentation. Wasl-0.5B shows that a 0.5B model can become "
+  "a usable bilingual assistant on a free GPU. CPT with 25% English "
+  "replay more than halves Urdu perplexity with little change in English, and both SFT variants used the expected "
+  "language on all 60 test prompts. The FP16 demo passed the four curated examples in local Chrome. Translation "
+  "fidelity and factual accuracy remain open problems.")
 
 H("11. References:")
 for i, ref in enumerate([

@@ -5,13 +5,18 @@ app adds the fixed instruction the model was fine-tuned and evaluated with.
 Each message is answered on its own (the model was trained on single turns),
 with greedy decoding and repetition penalty 1.1, as in the evaluation.
 """
+from concurrent.futures import Future
+import os
 from threading import Thread
+from time import perf_counter
 
 import gradio as gr
 import torch
+import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer
 
-MODEL_ID = "TalalCoder/Wasl-0.5B"
+MODEL_ID = os.environ.get("WASL_MODEL_PATH", "TalalCoder/Wasl-0.5B")
+SCORECARD = os.environ.get("WASL_SCORECARD") == "1"
 torch.set_num_threads(2)
 tok = AutoTokenizer.from_pretrained(MODEL_ID)
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).eval()
@@ -27,30 +32,71 @@ MODES = {
 EXAMPLES = [
     ["The weather is very pleasant today.", "English → Urdu"],
     ["لاہور اپنے کھانوں کے لیے مشہور ہے۔", "Urdu → English"],
-    ["آج بارش ہو رہی ہے۔", "Urdu → English"],
+    ["What is the capital of Pakistan?", "Chat"],
     ["The Indus River flows through Pakistan and supports farming across Punjab and Sindh, "
      "providing water for millions of people.", "Summarise"],
-    ["What is machine learning? Answer in one sentence.", "Chat"],
-    ["What is the capital of Pakistan?", "Chat"],
 ]
 
 
+def stream_answer(text, mode, max_new_tokens):
+    started = perf_counter()
+    prompt = MODES[mode] + text.strip()
+    messages = [{"role": "user", "content": prompt}]
+    rendered_prompt = tok.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+    ids = tok(rendered_prompt, add_special_tokens=False, return_tensors="pt")
+    streamer = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True)
+    limit = int(max_new_tokens)
+    kwargs = dict(**ids, streamer=streamer, max_new_tokens=limit, do_sample=False,
+                  repetition_penalty=1.1, eos_token_id=STOP_IDS, pad_token_id=tok.pad_token_id)
+    generation = Future()
+
+    def generate():
+        try:
+            with torch.no_grad():
+                generation.set_result(model.generate(**kwargs))
+        except Exception as exc:
+            generation.set_exception(exc)
+            streamer.end()
+
+    Thread(target=generate, daemon=True).start()
+    out = ""
+    first_text_ms = None
+    for piece in streamer:
+        if first_text_ms is None and piece.strip():
+            first_text_ms = (perf_counter() - started) * 1000
+        out += piece
+        yield out, None
+    tokens = generation.result()[0, ids.input_ids.shape[1]:].tolist()
+    finish_reason = "stop" if tokens and tokens[-1] in STOP_IDS else "length"
+    yield out, {
+        "text": out,
+        "rendered_prompt": rendered_prompt,
+        "prompt_tokens": ids.input_ids.shape[1],
+        "generated_tokens": len(tokens),
+        "finish_reason": finish_reason,
+        "first_text_ms": first_text_ms,
+        "elapsed_ms": (perf_counter() - started) * 1000,
+        "decode": {"max_new_tokens": limit, "temperature": 0, "repetition_penalty": 1.1,
+                   "stop_tokens": tok.convert_ids_to_tokens(STOP_IDS)},
+        "runtime": {"transformers": transformers.__version__, "torch": torch.__version__,
+                    "gradio": gr.__version__, "device": str(model.device), "dtype": str(model.dtype),
+                    "threads": torch.get_num_threads()},
+    }
+
+
 def answer(text, mode, max_new_tokens):
-    text = (text or "").strip()
-    if not text:
+    if not (text or "").strip():
         yield ""
         return
-    prompt = MODES[mode] + text
-    ids = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
-                                  return_tensors="pt", return_dict=True)
-    streamer = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True)
-    kwargs = dict(**ids, streamer=streamer, max_new_tokens=int(max_new_tokens), do_sample=False,
-                  repetition_penalty=1.1, eos_token_id=STOP_IDS, pad_token_id=tok.pad_token_id)
-    Thread(target=lambda: torch.no_grad()(model.generate)(**kwargs), daemon=True).start()
-    out = ""
-    for piece in streamer:
-        out += piece
-        yield out
+    for out, telemetry in stream_answer(text, mode, max_new_tokens):
+        if telemetry is None:
+            yield out
+
+
+def scorecard_answer(text, mode, max_new_tokens):
+    for _, telemetry in stream_answer(text, mode, max_new_tokens):
+        if telemetry is not None:
+            return telemetry
 
 
 CSS = """
@@ -80,5 +126,11 @@ with gr.Blocks(title="Wasl-0.5B") as demo:
     send.click(answer, [inp, mode, tokens], out)
     inp.submit(answer, [inp, mode, tokens], out)
     clear.click(lambda: ("", ""), None, [inp, out])
+    if SCORECARD:
+        scorecard = gr.Button(visible=False)
+        scorecard_tokens = gr.Number(minimum=1, maximum=512, precision=0, visible=False)
+        result = gr.JSON(visible=False)
+        scorecard.click(scorecard_answer, [inp, mode, scorecard_tokens], result, api_name="scorecard")
 
-demo.queue(default_concurrency_limit=2).launch(css=CSS)
+if __name__ == "__main__":
+    demo.queue(default_concurrency_limit=2).launch(css=CSS)

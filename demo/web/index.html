@@ -58,7 +58,7 @@
       <div class="avatar" style="margin:0 auto;width:64px;height:64px;font-size:28px">W</div>
       <h2>Wasl-0.5B</h2>
       A bilingual Urdu and English assistant, running entirely in your browser with llama.cpp (WebAssembly).<br>
-      The first visit downloads the 398 MB 4-bit model; after that it is cached.
+      <span id="model-note">The first visit downloads the 994 MB FP16 model. It is then cached.</span>
       <div class="bar"><div id="bar"></div></div>
       <div class="samples" id="samples"><h3>Try asking</h3></div>
     </div>
@@ -75,7 +75,10 @@
 <script type="module">
 import { Wllama } from './wllama/index.js';
 
-const MODEL_URL = 'https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF/resolve/main/wasl-0.5b-q4_k_m.gguf';
+const scorecard = location.hostname === '127.0.0.1' &&
+  new URLSearchParams(location.search).get('scorecard') === '1';
+const MODEL_URL = scorecard ? './wasl-scorecard.gguf' :
+  'https://huggingface.co/SadCan/Wasl-0.5B-GGUF/resolve/0977da51c169d362d2d20075056ad5c4d35c6784/wasl-0.5b-f16.gguf';
 // Same fixed instructions the model was fine-tuned and evaluated with (and the phone app uses).
 const MODES = [
   { label: 'Chat', ins: '', hint: 'Type your message' },
@@ -84,15 +87,14 @@ const MODES = [
   { label: 'Summarise', ins: 'Summarize in one sentence: ', hint: 'Paste text to summarise' },
 ];
 const SAMPLES = [
-  [2, 'لاہور اپنے کھانوں کے لیے مشہور ہے۔'],
   [1, 'The weather is very pleasant today.'],
-  [3, 'The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people.'],
-  [0, 'What is machine learning? Answer in one sentence.', 'Explain'],
+  [2, 'لاہور اپنے کھانوں کے لیے مشہور ہے۔'],
   [0, 'What is the capital of Pakistan?', 'Quick fact'],
-  [2, 'آج بارش ہو رہی ہے۔'],
+  [3, 'The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people.'],
 ];
 
 const $ = (id) => document.getElementById(id);
+if (scorecard) $('model-note').textContent = 'Loading the local scorecard model.';
 const isUrdu = (s) => { let a = 0, l = 0; for (const c of s) { if (/\p{L}/u.test(c)) { l++; if (/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(c)) a++; } } return l > 0 && a / l >= 0.5; };
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 let mode = 0, busy = false, ready = false;
@@ -150,9 +152,52 @@ async function load() {
     $('send').disabled = false;
   } catch (e) {
     $('status').textContent = 'Could not load the model: ' + e.message;
+    $('status').className = 'failed';
   }
 }
 load();
+
+async function generate(text, selectedMode, limit, onText) {
+  const started = performance.now();
+  const decode = { max_new_tokens: limit, temperature: 0, repetition_penalty: 1.1 };
+  const stream = await wllama.createChatCompletion({
+    messages: [{ role: 'user', content: selectedMode.ins + text.trim() }],
+    max_tokens: limit, temperature: decode.temperature, repeat_penalty: decode.repetition_penalty,
+    stream: true, stream_options: { include_usage: true },
+    ...(scorecard && { verbose: true, cache_prompt: false }),
+  });
+  let output = '', firstText = null, finishReason, usage, renderedPrompt, timings;
+  for await (const chunk of stream) {
+    const choice = chunk.choices?.[0];
+    finishReason = choice?.finish_reason ?? finishReason;
+    usage = chunk.usage ?? usage;
+    renderedPrompt = chunk.__verbose?.prompt ?? renderedPrompt;
+    timings = chunk.timings ?? timings;
+    const piece = choice?.delta?.content ?? '';
+    if (!piece) continue;
+    if (firstText === null && piece.trim()) firstText = performance.now() - started;
+    output += piece;
+    onText(output);
+  }
+  return {
+    text: output.trim(), rendered_prompt: renderedPrompt, prompt_tokens: usage?.prompt_tokens,
+    generated_tokens: usage?.completion_tokens, finish_reason: finishReason,
+    first_text_ms: firstText, elapsed_ms: performance.now() - started,
+    decode: { ...decode, ...(scorecard && { cache_prompt: false }) },
+    tokens_per_second: timings?.predicted_per_second,
+    runtime: { wllama: '4.0.0', browser: navigator.userAgent, device: 'WebAssembly',
+      cross_origin_isolated: crossOriginIsolated, context_size: 2048,
+      threads: wllama.getNumThreads() },
+  };
+}
+
+if (scorecard) {
+  window.waslScorecard = async (text, label, limit) => {
+    const selectedMode = MODES.find(m => m.label === label);
+    if (!ready || !selectedMode) throw new Error('The model or translation mode is unavailable.');
+    return generate(text, selectedMode, limit, () => {});
+  };
+}
 
 async function send(preset) {
   const text = (preset ?? $('inp').value).trim();
@@ -164,27 +209,18 @@ async function send(preset) {
   if (isUrdu(text)) u.t.dir = 'rtl';
   const b = bubble('bot', '…');
   busy = true; $('send').disabled = true;
-  let out = '', n = 0, t0 = 0;
   try {
-    // Each message on its own, as in the evaluation: the model was trained on single turns.
-    const stream = await wllama.createChatCompletion({
-      messages: [{ role: 'user', content: m.ins + text }],
-      max_tokens: 256, temperature: 0, repeat_penalty: 1.1, stream: true,
-    });
-    for await (const chunk of stream) {
-      const piece = chunk.choices?.[0]?.delta?.content ?? '';
-      if (!piece) continue;
-      if (!t0) t0 = performance.now();
-      n++; out += piece;
-      b.t.textContent = out; b.t.dir = isUrdu(out) ? 'rtl' : 'auto';
+    const result = await generate(text, m, 256, output => {
+      b.t.textContent = output; b.t.dir = isUrdu(output) ? 'rtl' : 'auto';
       $('log').scrollTop = $('log').scrollHeight;
-    }
-    const secs = (performance.now() - t0) / 1000;
-    b.meta.textContent = (n > 4 && secs > 0 ? `${Math.round((n - 1) / secs)} tok/s · ` : '') + clock();
+    });
+    b.t.textContent = result.text || b.t.textContent;
+    const speed = result.tokens_per_second;
+    b.meta.textContent = (result.generated_tokens > 4 && speed > 0 ?
+      `${Math.round(speed)} tok/s · ` : '') + clock();
   } catch (e) {
     b.t.textContent = 'Error: ' + e.message;
   } finally {
-    b.t.textContent = out.trim() || b.t.textContent;
     busy = false; $('send').disabled = false;
   }
 }
