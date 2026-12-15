@@ -2,11 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:llamadart/llamadart.dart';
-import 'package:path_provider/path_provider.dart';
 
-/// The bundled model. scripts/11_quantize.py writes it, and
-/// tool/fetch_model.sh copies it here before a build.
-const modelAsset = 'assets/models/wasl-0.5b-q4_k_m.gguf';
+/// The bundled model, staged by tool/fetch_model.sh before a build.
+const modelAsset = 'assets/models/wasl-0.5b-f16.gguf';
+const _modelFiles = MethodChannel('pk.edu.nust.wasl/model_files');
 
 /// The same system prompt Wasl saw in SFT (src/wasl/data/sft.py).
 const systemPrompt = 'You are Wasl, a helpful assistant.';
@@ -51,16 +50,11 @@ class WaslEngine {
           '$appDir/Frameworks/App.framework/flutter_assets/$modelAsset';
       if (File(bundled).existsSync()) return bundled;
     }
-    final support = await getApplicationSupportDirectory();
-    final target = File('${support.path}/${modelAsset.split('/').last}');
-    if (!target.existsSync()) {
-      final data = await rootBundle.load(modelAsset);
-      await target.writeAsBytes(
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-        flush: true,
-      );
+    if (Platform.isAndroid) {
+      final path = await _modelFiles.invokeMethod<String>('stage', modelAsset);
+      if (path != null) return path;
     }
-    return target.path;
+    throw StateError('Cannot locate the bundled model: $modelAsset');
   }
 
   Future<void> load() async {

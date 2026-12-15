@@ -51,7 +51,7 @@ experiments, publish the weights, write a 4-6 page report and give a live demo.
 
 **Extra goal from Talal (not in the spec, but required):** the final
 presentation and report must amaze the class. The planned showpiece is Wasl
-quantised to a ~400 MB GGUF running **offline on a phone** in a live demo,
+packaged as a 994 MB F16 GGUF running **offline on a phone** in a live demo,
 backed by a measured quantisation ablation (section 9). Saad produces the
 GGUF files; Talal builds the app.
 
@@ -318,7 +318,7 @@ Plan (agreed with Talal as the "amaze the class" element):
    **Saad runs this step** and uploads the GGUF files and
    `experiments/wasl-v1/outputs/quant/results.json` (committed) with the weights.
 2. **Talal builds the phone app** (Flutter or similar, with llama.cpp bindings)
-   that bundles the q4_k_m GGUF (~400 MB) and chats fully offline, Urdu
+   that bundles the F16 GGUF (994 MB) and chats fully offline, Urdu
    right-to-left in Nastaliq, and compiles it. Not Saad's job; do not build it.
 3. In the report and slides: a quantisation table (size, PPL, tokens/s per
    level) and a live demo with the phone in aeroplane mode.

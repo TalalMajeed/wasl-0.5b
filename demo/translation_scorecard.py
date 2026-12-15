@@ -29,8 +29,11 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "demo/web"
 PROMPTS = ROOT / "src/wasl/eval/prompts_v1.jsonl"
 CHECKPOINT_SHA256 = "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002"
-GGUF_SHA256 = "2a1d0956249be2c91c153c0dc2b9e35d04edbb7dc6504b472ef2fcf0934aaa87"
-GGUF_NAME = "wasl-0.5b-q4_k_m.gguf"
+GGUF_SHA256 = {
+    "f16": "732252181ecefa6ac6706bcd1b72719ee7401f6498f791a3d241c23b88ef59f5",
+    "q4_k_m": "2a1d0956249be2c91c153c0dc2b9e35d04edbb7dc6504b472ef2fcf0934aaa87",
+}
+GGUF_NAME = "wasl-scorecard.gguf"
 MODES = {"en": "English → Urdu", "ur": "Urdu → English"}
 SMOKE = (
     {"id": "smoke-en", "lang": "en", "expected_lang": "ur",
@@ -218,11 +221,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--gguf", type=Path, required=True)
+    parser.add_argument("--gguf-variant", choices=tuple(GGUF_SHA256), default="f16")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--playwright-cli", default="playwright-cli")
     args = parser.parse_args()
     checkpoint, gguf = args.checkpoint.resolve(), args.gguf.resolve()
-    if checksum(checkpoint / "model.safetensors") != CHECKPOINT_SHA256 or checksum(gguf) != GGUF_SHA256:
+    gguf_checksum = GGUF_SHA256[args.gguf_variant]
+    if checksum(checkpoint / "model.safetensors") != CHECKPOINT_SHA256 or checksum(gguf) != gguf_checksum:
         parser.error("The supplied weights do not match the pinned Wasl baseline.")
     if not (WEB / "wllama/index.js").exists():
         parser.error("Run bash demo/web/fetch_wllama.sh to install the pinned browser runtime.")
@@ -260,7 +265,8 @@ def main():
         "prompts_sha256": checksum(PROMPTS),
         "models": {
             "gradio": {"repo": "SadCan/Wasl-0.5B", "sha256": CHECKPOINT_SHA256},
-            "browser": {"repo": "SadCan/Wasl-0.5B-GGUF", "sha256": GGUF_SHA256},
+            "browser": {"repo": "SadCan/Wasl-0.5B-GGUF", "variant": args.gguf_variant,
+                        "sha256": gguf_checksum},
         },
         "runs": {"gradio": gradio, "browser": chrome_results},
         "prompt_differences": prompt_differences,

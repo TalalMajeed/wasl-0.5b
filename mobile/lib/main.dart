@@ -485,7 +485,7 @@ class _Loading extends StatelessWidget {
           ),
           SizedBox(height: 4),
           Text(
-            '398 MB model, no internet needed',
+            '994 MB FP16 model, no internet needed',
             style: TextStyle(color: _muted, fontSize: 13),
           ),
         ],

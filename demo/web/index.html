@@ -58,7 +58,7 @@
       <div class="avatar" style="margin:0 auto;width:64px;height:64px;font-size:28px">W</div>
       <h2>Wasl-0.5B</h2>
       A bilingual Urdu and English assistant, running entirely in your browser with llama.cpp (WebAssembly).<br>
-      The first visit downloads the 398 MB 4-bit model; after that it is cached.
+      <span id="model-note">The first visit downloads the 994 MB FP16 model. It is then cached.</span>
       <div class="bar"><div id="bar"></div></div>
       <div class="samples" id="samples"><h3>Try asking</h3></div>
     </div>
@@ -77,8 +77,8 @@ import { Wllama } from './wllama/index.js';
 
 const scorecard = location.hostname === '127.0.0.1' &&
   new URLSearchParams(location.search).get('scorecard') === '1';
-const MODEL_URL = scorecard ? './wasl-0.5b-q4_k_m.gguf' :
-  'https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF/resolve/main/wasl-0.5b-q4_k_m.gguf';
+const MODEL_URL = scorecard ? './wasl-scorecard.gguf' :
+  'https://huggingface.co/SadCan/Wasl-0.5B-GGUF/resolve/0977da51c169d362d2d20075056ad5c4d35c6784/wasl-0.5b-f16.gguf';
 // Same fixed instructions the model was fine-tuned and evaluated with (and the phone app uses).
 const MODES = [
   { label: 'Chat', ins: '', hint: 'Type your message' },
@@ -94,6 +94,7 @@ const SAMPLES = [
 ];
 
 const $ = (id) => document.getElementById(id);
+if (scorecard) $('model-note').textContent = 'Loading the local scorecard model.';
 const isUrdu = (s) => { let a = 0, l = 0; for (const c of s) { if (/\p{L}/u.test(c)) { l++; if (/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(c)) a++; } } return l > 0 && a / l >= 0.5; };
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 let mode = 0, busy = false, ready = false;
