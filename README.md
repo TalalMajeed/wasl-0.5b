@@ -24,6 +24,7 @@ validation is complete. The hosted browser rollout and physical-phone validation
 are pending.
 
 - [Technical report](submission/CS417_Wasl-0.5B_Report.pdf) and [course specification](submission/Semester%20Project.pdf)
+- [Submission files and ZIP on Google Drive](https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ)
 - [Browser demo](https://talalcoder-wasl-0-5b-demo.static.hf.space/index.html), [local Gradio demo](demo/README.md), and [Flutter app](mobile/README.md)
 - [Four-prompt demo walkthrough](demo/README.md#presentation-walkthrough)
 - Saad’s Hugging Face repositories for [Wasl-0.5B](https://huggingface.co/SadCan/Wasl-0.5B), [CPT](https://huggingface.co/SadCan/Wasl-0.5B-CPT), [GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF), and [research adapters](https://huggingface.co/SadCan/Wasl-0.5B-Research)

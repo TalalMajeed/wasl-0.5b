@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import docx
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.shared import Emu
 from docx.table import Table
@@ -116,7 +117,16 @@ def P(text):
 
 def B(text, level=0):
     _fill(e := copy.deepcopy(EX["b1" if level else "b0"]), text)
-    add(e)
+    return add(e)
+
+
+def add_link(paragraph, label, url):
+    relationship = d.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = paragraph.makeelement(qn("w:hyperlink"), {qn("r:id"): relationship})
+    _run(hyperlink, label)
+    properties = hyperlink[0][0]
+    properties.append(properties.makeelement(qn("w:u"), {qn("w:val"): "single"}))
+    paragraph.append(hyperlink)
 
 
 def GAP():
@@ -244,8 +254,12 @@ B(f"Both fine-tuned models answer in the right language 60 of 60 times and trans
   "on the judge but has lower Urdu perplexity and fewer hallucinations (Question 2).")
 B(f"The FP16 build measured {f16['tokens_per_s']:.0f} tokens/s in llama-bench on an Apple M4. "
   "Local Chrome passed all four presentation prompts with FP16.")
-B("**Links: **weights and adapters at huggingface.co/SadCan; hosted demo at "
-  "huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo.")
+links = B("**Links: **")
+add_link(links, "Weights and adapters", "https://huggingface.co/SadCan")
+_run(links, " · ")
+add_link(links, "Hosted demo", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo")
+_run(links, " · ")
+add_link(links, "Google Drive submission", "https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ")
 
 H("2. Problem and Approach:")
 P("Compact open models handle English well but Urdu poorly. The goal is a 0.5B model that speaks Urdu fluently without "

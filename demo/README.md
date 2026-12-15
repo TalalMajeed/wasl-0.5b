@@ -15,6 +15,9 @@ Weights are available from Saad’s Hugging Face repositories for
 
 ## Presentation walkthrough
 
+The [Google Drive submission folder](https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ) contains the
+presentation materials and project ZIP.
+
 Open the [browser demo](https://talalcoder-wasl-0-5b-demo.static.hf.space/index.html)
 before presenting and wait for the model to load. Keep local Gradio ready as a
 backup. If presenting on the phone, rehearse the same sequence on that device.

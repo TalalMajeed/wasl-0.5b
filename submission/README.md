@@ -1,5 +1,13 @@
 # Submission
 
+The [public submission folder on Google Drive](https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ)
+contains the clean project ZIP and individual submission documents.
+
+The ZIP includes the source code, submission documents, and saved evaluation
+results. Get the model weights from Hugging Face. To rerun training with the
+original Assignment 01 corpus, set `data.urdu.drive_folder` to a folder you
+can access that contains `train.txt`, `val.txt`, and `test.txt`.
+
 | File | What it is |
 |---|---|
 | [Semester Project.pdf](Semester%20Project.pdf) | The CS-417 course specification. |
