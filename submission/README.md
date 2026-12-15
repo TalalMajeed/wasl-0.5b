@@ -14,6 +14,8 @@ The report draws on the [full training run](../experiments/wasl-v1/report.html),
 [source-checked summarization experiments](../experiments/wasl-source-check/README.md)
 include their own reports and audits.
 
-The [model weights](https://huggingface.co/TalalCoder/Wasl-0.5B),
-[live demos](../demo/README.md), and [on-device app](../mobile/README.md) are linked
-from the project README.
+For the presentation, use the [demo walkthrough](../demo/README.md#presentation-walkthrough)
+and cite the [Mac translation baseline](../experiments/mac-translation-baseline/report.md)
+when discussing translation quality. The [model weights](https://huggingface.co/SadCan/Wasl-0.5B)
+and [research adapters](https://huggingface.co/SadCan/Wasl-0.5B-Research) are in Saad’s
+Hugging Face account. See the [Flutter app](../mobile/README.md) for the phone build.

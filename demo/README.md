@@ -8,8 +8,29 @@
 To redeploy `web/`: run `web/fetch_wllama.sh`, then upload the folder to a static Space. The README front matter
 sets the COOP/COEP headers that let wllama use multiple threads.
 
-Weights: https://huggingface.co/TalalCoder/Wasl-0.5B, https://huggingface.co/TalalCoder/Wasl-0.5B-CPT,
-https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF
+Weights are available from Saad’s Hugging Face repositories for
+[Transformers](https://huggingface.co/SadCan/Wasl-0.5B),
+[CPT](https://huggingface.co/SadCan/Wasl-0.5B-CPT), and
+[GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+
+## Presentation walkthrough
+
+Open the [browser demo](https://talalcoder-wasl-0-5b-demo.static.hf.space/index.html)
+before presenting and wait for the model to load. Keep local Gradio ready as a
+backup. If presenting on the phone, rehearse the same sequence on that device.
+
+| Mode | Enter this text | What to check |
+|---|---|---|
+| English → Urdu | The weather is very pleasant today. | آج موسم بہت خوشگوار ہے۔ |
+| Urdu → English | لاہور اپنے کھانوں کے لیے مشہور ہے۔ | Lahore is famous for its food. |
+| Chat | What is the capital of Pakistan? | Islamabad |
+| Summarise | The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people. | One faithful sentence about the Indus and its role in supporting farming and supplying water. |
+
+All four prompts passed in local Chrome and Gradio on the Mac. The two
+translations matched exactly. The summary wording varied and preserved the
+same facts. Present these as curated examples and use the
+[full Mac scorecard](../experiments/mac-translation-baseline/report.md) to
+discuss translation quality and its limitations.
 
 ## macOS translation smoke test
 
@@ -20,3 +41,34 @@ On 15 December 2026, the published browser demo and the local Gradio
 |---|---|---|
 | English → Urdu | The weather is very pleasant today. | آج موسم بہت خوشگوار ہے۔ |
 | Urdu → English | لاہور اپنے کھانوں کے لیے مشہور ہے۔ | Lahore is famous for its food. |
+
+## Mac translation scorecard
+
+[Read the baseline results and bilingual review](../experiments/mac-translation-baseline/report.md).
+
+Use the stop-calibrated [Transformers checkpoint](https://huggingface.co/SadCan/Wasl-0.5B)
+and the released [Q4_K_M GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+From the repository root, with Python 3.12, the Wasl dependencies including
+Gradio 6.17.3, Google Chrome, and `playwright-cli` installed:
+
+```bash
+bash demo/web/fetch_wllama.sh
+PYTHONPATH=src python demo/translation_scorecard.py \
+  --checkpoint experiments/wasl-v1-stop/models/sft_cpt_u75 \
+  --gguf /path/to/wasl-0.5b-q4_k_m.gguf \
+  --output experiments/mac-translation-baseline/baseline.json
+```
+
+Pass `--playwright-cli /absolute/path/to/playwright-cli` to use a CLI
+outside `PATH`. The runner verifies both weight checksums, serves the apps on
+loopback using local weights, runs them sequentially, and closes the servers
+and browser session after the run.
+
+Both demos must pass the two smoke cases, report a natural stop for each,
+and report a token-limit finish for a one-token probe. The scorecard then
+uses the current translation mode instructions on the 20 existing source
+sentences and references. The weather sentence is also one of the 20 cases.
+The report keeps the exact rendered prompts, sampled token counts including
+the end token when generated, and elapsed time to first nonblank streamed
+text and to completion. Timings are measured inside each runtime after
+loading and warm-up. The browser scorecard disables prompt cache reuse.

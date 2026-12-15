@@ -82,8 +82,7 @@ const summarise = Mode(
 );
 const modes = [chatMode, toUrdu, toEnglish, summarise];
 
-/// A suggested prompt on the welcome screen, checked against the q4_k_m
-/// model: translation and short English tasks are its strongest skills.
+/// A suggested prompt on the welcome screen.
 class Sample {
   const Sample(this.mode, this.text, {this.label});
   final Mode mode;
@@ -92,19 +91,13 @@ class Sample {
 }
 
 const samples = [
-  Sample(toEnglish, 'لاہور اپنے کھانوں کے لیے مشہور ہے۔'),
   Sample(toUrdu, 'The weather is very pleasant today.'),
+  Sample(toEnglish, 'لاہور اپنے کھانوں کے لیے مشہور ہے۔'),
+  Sample(chatMode, 'What is the capital of Pakistan?', label: 'Quick fact'),
   Sample(
     summarise,
     'The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people.',
   ),
-  Sample(
-    chatMode,
-    'What is machine learning? Answer in one sentence.',
-    label: 'Explain',
-  ),
-  Sample(chatMode, 'What is the capital of Pakistan?', label: 'Quick fact'),
-  Sample(toEnglish, 'آج بارش ہو رہی ہے۔'),
 ];
 
 class ChatPage extends StatefulWidget {
