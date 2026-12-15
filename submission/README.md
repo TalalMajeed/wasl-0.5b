@@ -10,8 +10,6 @@ can access that contains `train.txt`, `val.txt`, and `test.txt`.
 
 | File | What it is |
 |---|---|
-| [Semester Project.pdf](Semester%20Project.pdf) | The CS-417 course specification. |
-| [assignment-01-report.pdf](assignment-01-report.pdf) | The Urdu corpus and BPE tokenizer report for Assignment 01. |
 | [Technical report (PDF)](CS417_Wasl-0.5B_Report.pdf) · [Editable DOCX](CS417_Wasl-0.5B_Report.docx) | The final Wasl-0.5B report. |
 | [Report sources](report/README.md) | Figure and document builders with reproduction commands. |
 
