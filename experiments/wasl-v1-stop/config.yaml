@@ -1,0 +1,76 @@
+# Wasl-0.5B, first full experiment. Sized for one Colab GPU (T4 16 GB: about
+# 35 min per CPT run, 40 min per SFT run; an L4 or A100 is 2-5x faster).
+name: wasl-v1-stop
+description: >
+  Qwen2.5-0.5B adapted to Urdu by LoRA continual pre-training on the Assignment 01
+  corpus with an English FineWeb replay buffer, then ChatML SFT on Urdu and English
+  instructions. Four CPT mixes at an equal 10M-token budget answer question 1; SFT from
+  the 75 % Urdu mix versus SFT from the base model answers question 2. This evaluation
+  reuses the two completed full-schedule SFT checkpoints. It fits a ChatML
+  stop-token row separately for each checkpoint using the same protocol.
+seed: 42
+hub_repo: null            # e.g. <hf-user>/Wasl-0.5B, set before 10_publish_to_hub.py
+data:
+  urdu:
+    kind: a1_drive
+    train_keep_percent: 12.0   # ~56k documents, ~130 MB, well over the 9M Urdu tokens the largest mix needs
+    max_heldout_docs: 2000
+  english:
+    train_docs: 40000
+    heldout_docs: 2000
+  sft:
+    urdu_instruct_max: null    # all ~52.7k
+    english_max: 15000
+  seq_len: 1024
+  cpt_train_tokens: 10240000   # 10,000 blocks per run
+  heldout_tokens: 262144       # 256 blocks per language and split
+  sft_val_size: 500
+  sft_max_tokens: 1024
+cpt:
+  method: lora
+  lora: {r: 64, alpha: 128, dropout: 0.05}
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  epochs: 1
+  per_device_batch_size: 4
+  grad_accum: 8                # 32k tokens per optimizer step, ~312 steps
+  eval_steps: 25
+  logging_steps: 5
+  eval_blocks: 64
+  save_steps: 10
+  save_total_limit: 2
+sft:
+  method: lora
+  lora: {r: 64, alpha: 128, dropout: 0.05}
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  epochs: 1
+  per_device_batch_size: 2
+  grad_accum: 16
+  eval_steps: 200
+  logging_steps: 10
+  save_steps: 10
+  save_total_limit: 2
+cpt_runs:
+  - {name: cpt_u50, urdu_share: 0.50}
+  - {name: cpt_u75, urdu_share: 0.75}
+  - {name: cpt_u90, urdu_share: 0.90}
+  - {name: cpt_u100, urdu_share: 1.00}
+sft_runs:
+  - {name: sft_cpt_u75, init: cpt_u75}
+  - {name: sft_base, init: base}
+eval:
+  ppl_models: [base, instruct, cpt_u50, cpt_u75, cpt_u90, cpt_u100, sft_cpt_u75, sft_base]
+  gen_models: [base, instruct, sft_cpt_u75, sft_base]
+  max_new_tokens: 256
+  gen_batch_size: 16
+  judge:
+    model: anthropic:claude-sonnet-5-5
+    concurrency: 4
+report:
+  final_model: sft_cpt_u75
+  q2_cpt_sft: sft_cpt_u75
+  q2_direct_sft: sft_base
+quant:
+  model: sft_cpt_u75
+  gguf_types: [f16, q8_0, q4_k_m, q4_0]

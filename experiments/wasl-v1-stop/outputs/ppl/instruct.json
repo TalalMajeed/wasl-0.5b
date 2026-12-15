@@ -1,0 +1,17 @@
+{
+  "model": "instruct",
+  "path": "Qwen/Qwen2.5-0.5B-Instruct",
+  "split": "test",
+  "urdu": {
+    "ppl": 14.2961,
+    "nll": 2.65999,
+    "tokens": 261888,
+    "bits_per_byte": 1.42443
+  },
+  "english": {
+    "ppl": 21.3848,
+    "nll": 3.06268,
+    "tokens": 261888,
+    "bits_per_byte": 0.9737
+  }
+}

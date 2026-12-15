@@ -1,0 +1,37 @@
+{
+  "checkpoint": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_cpt_u75",
+  "checkpoint_sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002",
+  "train_sha256": "db0f2d7fdd6286bd6e19203820274cbf8f96f39523ffc8d78c7c1be573d6c873",
+  "examples": 1024,
+  "language_task_counts": {
+    "ur/summarization": 576,
+    "en/summarization": 160,
+    "en/qa": 72,
+    "ur/translation": 72,
+    "ur/qa": 72,
+    "en/translation": 72
+  },
+  "trainable_parameters": 1466368,
+  "device": "mps",
+  "seed": 42,
+  "layers": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "passes": 2,
+  "damping": 0.5,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "learning_rate": 5e-05,
+  "steps": 64,
+  "warmup_steps": 4,
+  "batch_size": 16,
+  "microbatch_size": 4,
+  "eos_loss_weight": 3.0,
+  "forward": "cache-free causal teacher forcing with the loop active on every training example",
+  "training_seconds": 224.85,
+  "adapter_sha256": "cfa83aa87f9f7d2155b9130107b62a9d4e5dbb895024f8517967e550bd03786e"
+}

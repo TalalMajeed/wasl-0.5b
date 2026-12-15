@@ -10,3 +10,13 @@ sets the COOP/COEP headers that let wllama use multiple threads.
 
 Weights: https://huggingface.co/TalalCoder/Wasl-0.5B, https://huggingface.co/TalalCoder/Wasl-0.5B-CPT,
 https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF
+
+## macOS translation smoke test
+
+On 15 December 2026, the published browser demo and the local Gradio
+`/answer` endpoint returned the same output on both inputs.
+
+| Direction | Input | Output on both demos |
+|---|---|---|
+| English → Urdu | The weather is very pleasant today. | آج موسم بہت خوشگوار ہے۔ |
+| Urdu → English | لاہور اپنے کھانوں کے لیے مشہور ہے۔ | Lahore is famous for its food. |

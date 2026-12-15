@@ -1,0 +1,37 @@
+{
+  "judge": "anthropic:claude-sonnet-5-5",
+  "rubric_sha256": "f230113670e111c7891ce4d6c5cd0203374b4f4064002daa2b3d00da1ff0d48c",
+  "prompts_sha256": "4ca1dc2fa236fa4043f6d54b157018fc32f35ffa52af323f7386581258f2fb06",
+  "models": [
+    "base",
+    "instruct",
+    "sft_cpt_u75",
+    "sft_base",
+    "native_lora",
+    "loop_lora"
+  ],
+  "baseline_experiment": "wasl-v1-stop",
+  "checkpoint_sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002",
+  "adapter_sha256": {
+    "native_lora": "bfb16c71c2bcf47a730fa7877069a42c9784bff238b636c6dae9374bdfe19cbf",
+    "loop_lora": "cfa83aa87f9f7d2155b9130107b62a9d4e5dbb895024f8517967e550bd03786e"
+  },
+  "generation": {
+    "device": "mps",
+    "batch_size": 16,
+    "temperature": 0,
+    "max_new_tokens": 256,
+    "repetition_penalty": 1.1,
+    "loop": {
+      "layers": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "passes": 2,
+      "damping": 0.5,
+      "prefill_and_decode": true
+    }
+  }
+}

@@ -70,6 +70,7 @@ class TrainConfig(BaseModel):
     grad_accum: int = 4
     eval_steps: int = 100
     save_steps: int = 500  # checkpoints let a disconnected Colab run resume
+    save_total_limit: int = Field(default=1, ge=1)
     logging_steps: int = 10
     eval_blocks: int = 64  # held-out blocks per language evaluated during training
     gradient_checkpointing: bool = True

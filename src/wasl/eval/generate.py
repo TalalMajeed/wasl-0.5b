@@ -21,7 +21,7 @@ def load_prompts() -> list[dict]:
 
 @torch.no_grad()
 def generate_batch(model, tok, dev, messages_list: list[list[dict]], max_new_tokens: int,
-                   repetition_penalty: float) -> list[str]:
+                   repetition_penalty: float) -> list[tuple[str, str, int]]:
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = "<|endoftext|>"
@@ -31,7 +31,13 @@ def generate_batch(model, tok, dev, messages_list: list[list[dict]], max_new_tok
     out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, temperature=None, top_p=None,
                          top_k=None, repetition_penalty=repetition_penalty, eos_token_id=stops,
                          pad_token_id=tok.pad_token_id)
-    return [tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True).strip() for o in out]
+    answers = []
+    for sequence in out[:, enc["input_ids"].shape[1]:].tolist():
+        stop = next((i for i, token in enumerate(sequence) if token in stops), None)
+        answer_ids = sequence if stop is None else sequence[:stop]
+        response = tok.decode(answer_ids, skip_special_tokens=True).strip()
+        answers.append((response, "length" if stop is None else "stop", len(answer_ids)))
+    return answers
 
 
 def generate_all(cfg: ExperimentConfig, paths: ExperimentPaths, models: list[str]) -> dict:
@@ -49,8 +55,9 @@ def generate_all(cfg: ExperimentConfig, paths: ExperimentPaths, models: list[str
             batch = prompts[i:i + e.gen_batch_size]
             answers = generate_batch(model, tok, dev, [[{"role": "user", "content": p["prompt"]}] for p in batch],
                                      e.max_new_tokens, e.repetition_penalty)
-            for p, a in zip(batch, answers):
-                rows.append({"id": p["id"], "model": ref, "response": a})
+            for p, (answer, finish, tokens) in zip(batch, answers):
+                rows.append({"id": p["id"], "model": ref, "response": answer,
+                             "finish_reason": finish, "response_tokens": tokens})
             print(f"{ref}: {len(rows)}/{len(prompts)}")
         with (out_dir / f"{ref}.jsonl").open("w") as f:
             for r in rows:

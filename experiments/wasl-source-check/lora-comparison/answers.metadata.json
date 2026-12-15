@@ -1,0 +1,80 @@
+{
+  "device": "mps",
+  "checkpoint": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_cpt_u75",
+  "checkpoint_sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002",
+  "prompt_sha256": "7ed15298a66348a1bd4e1de8621f6cdc701c9e5c6cde9ae5ef396622cbb86e26",
+  "new_token_limit": 256,
+  "repetition_penalty": 1.1,
+  "arms": [
+    "single",
+    "native_lora",
+    "loop_lora"
+  ],
+  "zero_based_layers": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "passes": 2,
+  "damping": 0.5,
+  "cache_policy": "commit the first substep only",
+  "decode_policy": {
+    "single": "single native pass",
+    "native_lora": "single native pass",
+    "loop_lora": "two damped passes over the same history"
+  },
+  "timing": "warmed batch size 1, with unchanged and loop-trained timings from an earlier run",
+  "adapter_training": {
+    "checkpoint": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_cpt_u75",
+    "checkpoint_sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002",
+    "train_sha256": "db0f2d7fdd6286bd6e19203820274cbf8f96f39523ffc8d78c7c1be573d6c873",
+    "examples": 1024,
+    "language_task_counts": {
+      "ur/summarization": 576,
+      "en/summarization": 160,
+      "en/qa": 72,
+      "ur/translation": 72,
+      "ur/qa": 72,
+      "en/translation": 72
+    },
+    "trainable_parameters": 1466368,
+    "device": "mps",
+    "seed": 42,
+    "layers": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "passes": 2,
+    "damping": 0.5,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 5e-05,
+    "steps": 64,
+    "warmup_steps": 4,
+    "batch_size": 16,
+    "microbatch_size": 4,
+    "eos_loss_weight": 3.0,
+    "forward": "cache-free causal teacher forcing with the loop active on every training example",
+    "training_seconds": 224.85,
+    "adapter_sha256": "cfa83aa87f9f7d2155b9130107b62a9d4e5dbb895024f8517967e550bd03786e"
+  },
+  "native_adapter_training": {
+    "base": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_cpt_u75",
+    "train_sha256": "db0f2d7fdd6286bd6e19203820274cbf8f96f39523ffc8d78c7c1be573d6c873",
+    "seed": 42,
+    "lora_rank": 16,
+    "learning_rate": 5e-05,
+    "effective_batch_size": 16,
+    "microbatch_size": 4,
+    "epochs": 1,
+    "steps": 64,
+    "end_token_loss_weight": 3.0,
+    "answer_token_limit": 256,
+    "adapter_sha256": "bfb16c71c2bcf47a730fa7877069a42c9784bff238b636c6dae9374bdfe19cbf"
+  },
+  "reused_answers": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-source-check/loop-lora/answers.jsonl"
+}
