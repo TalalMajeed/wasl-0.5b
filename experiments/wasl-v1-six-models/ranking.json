@@ -1,0 +1,751 @@
+{
+  "ranking": [
+    "loop_lora",
+    "native_lora",
+    "sft_base",
+    "sft_cpt_u75",
+    "instruct",
+    "base"
+  ],
+  "leader_gap": {
+    "delta": 0.23333333333333334,
+    "paired_bootstrap_95": [
+      -0.16666666666666666,
+      0.6166666666666667
+    ]
+  },
+  "models": {
+    "base": {
+      "all/all": {
+        "n": 60,
+        "overall": 1.8833333333333333,
+        "correctness": 1.7,
+        "fluency": 1.6,
+        "instruction_following": 1.4666666666666666,
+        "language_correct": 28,
+        "hallucination": 34,
+        "natural_stops": 20
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 1.1666666666666667,
+        "correctness": 1.2,
+        "fluency": 1.1666666666666667,
+        "instruction_following": 1.0666666666666667,
+        "language_correct": 6,
+        "hallucination": 15,
+        "natural_stops": 5
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 2.6,
+        "correctness": 2.2,
+        "fluency": 2.033333333333333,
+        "instruction_following": 1.8666666666666667,
+        "language_correct": 22,
+        "hallucination": 19,
+        "natural_stops": 15
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 2.1,
+        "correctness": 1.95,
+        "fluency": 1.55,
+        "instruction_following": 1.6,
+        "language_correct": 10,
+        "hallucination": 10,
+        "natural_stops": 4
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1,
+        "instruction_following": 1,
+        "language_correct": 0,
+        "hallucination": 5,
+        "natural_stops": 0
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 3.2,
+        "correctness": 2.9,
+        "fluency": 2.1,
+        "instruction_following": 2.2,
+        "language_correct": 10,
+        "hallucination": 5,
+        "natural_stops": 4
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 2.55,
+        "correctness": 2.15,
+        "fluency": 2.2,
+        "instruction_following": 1.8,
+        "language_correct": 16,
+        "hallucination": 7,
+        "natural_stops": 10
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 1.5,
+        "correctness": 1.6,
+        "fluency": 1.4,
+        "instruction_following": 1.2,
+        "language_correct": 6,
+        "hallucination": 1,
+        "natural_stops": 4
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 3.6,
+        "correctness": 2.7,
+        "fluency": 3,
+        "instruction_following": 2.4,
+        "language_correct": 10,
+        "hallucination": 6,
+        "natural_stops": 6
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1.05,
+        "instruction_following": 1,
+        "language_correct": 2,
+        "hallucination": 17,
+        "natural_stops": 6
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1.1,
+        "instruction_following": 1,
+        "language_correct": 0,
+        "hallucination": 9,
+        "natural_stops": 1
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1,
+        "instruction_following": 1,
+        "language_correct": 2,
+        "hallucination": 8,
+        "natural_stops": 5
+      }
+    },
+    "instruct": {
+      "all/all": {
+        "n": 60,
+        "overall": 2.45,
+        "correctness": 1.8833333333333333,
+        "fluency": 2.533333333333333,
+        "instruction_following": 1.9,
+        "language_correct": 46,
+        "hallucination": 36,
+        "natural_stops": 46
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 1.6,
+        "correctness": 1.6333333333333333,
+        "fluency": 2.1666666666666665,
+        "instruction_following": 1.3,
+        "language_correct": 19,
+        "hallucination": 17,
+        "natural_stops": 19
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 3.3,
+        "correctness": 2.1333333333333333,
+        "fluency": 2.9,
+        "instruction_following": 2.5,
+        "language_correct": 27,
+        "hallucination": 19,
+        "natural_stops": 27
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 2.05,
+        "correctness": 1.45,
+        "fluency": 2.25,
+        "instruction_following": 1.85,
+        "language_correct": 15,
+        "hallucination": 15,
+        "natural_stops": 9
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1,
+        "instruction_following": 1,
+        "language_correct": 5,
+        "hallucination": 8,
+        "natural_stops": 0
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 3.1,
+        "correctness": 1.9,
+        "fluency": 3.5,
+        "instruction_following": 2.7,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 9
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 4.25,
+        "correctness": 3.2,
+        "fluency": 3.7,
+        "instruction_following": 2.45,
+        "language_correct": 20,
+        "hallucination": 5,
+        "natural_stops": 19
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 2.7,
+        "correctness": 2.9,
+        "fluency": 3.2,
+        "instruction_following": 1.5,
+        "language_correct": 10,
+        "hallucination": 2,
+        "natural_stops": 9
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 5.8,
+        "correctness": 3.5,
+        "fluency": 4.2,
+        "instruction_following": 3.4,
+        "language_correct": 10,
+        "hallucination": 3,
+        "natural_stops": 10
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 1.05,
+        "correctness": 1,
+        "fluency": 1.65,
+        "instruction_following": 1.4,
+        "language_correct": 11,
+        "hallucination": 16,
+        "natural_stops": 18
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 1.1,
+        "correctness": 1,
+        "fluency": 2.3,
+        "instruction_following": 1.4,
+        "language_correct": 4,
+        "hallucination": 7,
+        "natural_stops": 10
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 1,
+        "correctness": 1,
+        "fluency": 1,
+        "instruction_following": 1.4,
+        "language_correct": 7,
+        "hallucination": 9,
+        "natural_stops": 8
+      }
+    },
+    "sft_cpt_u75": {
+      "all/all": {
+        "n": 60,
+        "overall": 3.3666666666666667,
+        "correctness": 2.4166666666666665,
+        "fluency": 3.7666666666666666,
+        "instruction_following": 2.4833333333333334,
+        "language_correct": 60,
+        "hallucination": 29,
+        "natural_stops": 60
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 3.1333333333333333,
+        "correctness": 2.433333333333333,
+        "fluency": 3.9,
+        "instruction_following": 2.3,
+        "language_correct": 30,
+        "hallucination": 13,
+        "natural_stops": 30
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 3.6,
+        "correctness": 2.4,
+        "fluency": 3.6333333333333333,
+        "instruction_following": 2.6666666666666665,
+        "language_correct": 30,
+        "hallucination": 16,
+        "natural_stops": 30
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 2.85,
+        "correctness": 1.9,
+        "fluency": 3.45,
+        "instruction_following": 2.5,
+        "language_correct": 20,
+        "hallucination": 14,
+        "natural_stops": 20
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1.4,
+        "correctness": 1.2,
+        "fluency": 2.5,
+        "instruction_following": 1.8,
+        "language_correct": 10,
+        "hallucination": 9,
+        "natural_stops": 10
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 4.3,
+        "correctness": 2.6,
+        "fluency": 4.4,
+        "instruction_following": 3.2,
+        "language_correct": 10,
+        "hallucination": 5,
+        "natural_stops": 10
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 2.85,
+        "correctness": 2.9,
+        "fluency": 4,
+        "instruction_following": 1.45,
+        "language_correct": 20,
+        "hallucination": 4,
+        "natural_stops": 20
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 2,
+        "correctness": 2.9,
+        "fluency": 4.6,
+        "instruction_following": 1,
+        "language_correct": 10,
+        "hallucination": 0,
+        "natural_stops": 10
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 3.7,
+        "correctness": 2.9,
+        "fluency": 3.4,
+        "instruction_following": 1.9,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 4.4,
+        "correctness": 2.45,
+        "fluency": 3.85,
+        "instruction_following": 3.5,
+        "language_correct": 20,
+        "hallucination": 11,
+        "natural_stops": 20
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 6,
+        "correctness": 3.2,
+        "fluency": 4.6,
+        "instruction_following": 4.1,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 2.8,
+        "correctness": 1.7,
+        "fluency": 3.1,
+        "instruction_following": 2.9,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 10
+      }
+    },
+    "sft_base": {
+      "all/all": {
+        "n": 60,
+        "overall": 3.4166666666666665,
+        "correctness": 2.433333333333333,
+        "fluency": 3.55,
+        "instruction_following": 2.4833333333333334,
+        "language_correct": 60,
+        "hallucination": 35,
+        "natural_stops": 60
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 3.3,
+        "correctness": 2.533333333333333,
+        "fluency": 3.7666666666666666,
+        "instruction_following": 2.2666666666666666,
+        "language_correct": 30,
+        "hallucination": 14,
+        "natural_stops": 30
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 3.533333333333333,
+        "correctness": 2.3333333333333335,
+        "fluency": 3.3333333333333335,
+        "instruction_following": 2.7,
+        "language_correct": 30,
+        "hallucination": 21,
+        "natural_stops": 30
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 2.65,
+        "correctness": 1.75,
+        "fluency": 3.2,
+        "instruction_following": 2.55,
+        "language_correct": 20,
+        "hallucination": 16,
+        "natural_stops": 20
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1.3,
+        "correctness": 1.1,
+        "fluency": 2.4,
+        "instruction_following": 1.8,
+        "language_correct": 10,
+        "hallucination": 9,
+        "natural_stops": 10
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 4,
+        "correctness": 2.4,
+        "fluency": 4,
+        "instruction_following": 3.3,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 10
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 2.8,
+        "correctness": 2.85,
+        "fluency": 3.9,
+        "instruction_following": 1.45,
+        "language_correct": 20,
+        "hallucination": 7,
+        "natural_stops": 20
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 2,
+        "correctness": 3,
+        "fluency": 4.2,
+        "instruction_following": 1,
+        "language_correct": 10,
+        "hallucination": 1,
+        "natural_stops": 10
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 3.6,
+        "correctness": 2.7,
+        "fluency": 3.6,
+        "instruction_following": 1.9,
+        "language_correct": 10,
+        "hallucination": 6,
+        "natural_stops": 10
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 4.8,
+        "correctness": 2.7,
+        "fluency": 3.55,
+        "instruction_following": 3.45,
+        "language_correct": 20,
+        "hallucination": 12,
+        "natural_stops": 20
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 6.6,
+        "correctness": 3.5,
+        "fluency": 4.7,
+        "instruction_following": 4,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 3,
+        "correctness": 1.9,
+        "fluency": 2.4,
+        "instruction_following": 2.9,
+        "language_correct": 10,
+        "hallucination": 8,
+        "natural_stops": 10
+      }
+    },
+    "native_lora": {
+      "all/all": {
+        "n": 60,
+        "overall": 3.45,
+        "correctness": 2.216666666666667,
+        "fluency": 3.6,
+        "instruction_following": 2.75,
+        "language_correct": 60,
+        "hallucination": 40,
+        "natural_stops": 60
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 3.6,
+        "correctness": 2.3333333333333335,
+        "fluency": 3.6,
+        "instruction_following": 2.566666666666667,
+        "language_correct": 30,
+        "hallucination": 18,
+        "natural_stops": 30
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 3.3,
+        "correctness": 2.1,
+        "fluency": 3.6,
+        "instruction_following": 2.933333333333333,
+        "language_correct": 30,
+        "hallucination": 22,
+        "natural_stops": 30
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 2.75,
+        "correctness": 1.8,
+        "fluency": 3.4,
+        "instruction_following": 2.6,
+        "language_correct": 20,
+        "hallucination": 16,
+        "natural_stops": 20
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1.1,
+        "correctness": 1,
+        "fluency": 2.6,
+        "instruction_following": 1.8,
+        "language_correct": 10,
+        "hallucination": 10,
+        "natural_stops": 10
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 4.4,
+        "correctness": 2.6,
+        "fluency": 4.2,
+        "instruction_following": 3.4,
+        "language_correct": 10,
+        "hallucination": 6,
+        "natural_stops": 10
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 3.35,
+        "correctness": 2.45,
+        "fluency": 3.6,
+        "instruction_following": 2.35,
+        "language_correct": 20,
+        "hallucination": 13,
+        "natural_stops": 20
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 3.6,
+        "correctness": 2.8,
+        "fluency": 3.2,
+        "instruction_following": 2.1,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 3.1,
+        "correctness": 2.1,
+        "fluency": 4,
+        "instruction_following": 2.6,
+        "language_correct": 10,
+        "hallucination": 9,
+        "natural_stops": 10
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 4.25,
+        "correctness": 2.4,
+        "fluency": 3.8,
+        "instruction_following": 3.3,
+        "language_correct": 20,
+        "hallucination": 11,
+        "natural_stops": 20
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 6.1,
+        "correctness": 3.2,
+        "fluency": 5,
+        "instruction_following": 3.8,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 2.4,
+        "correctness": 1.6,
+        "fluency": 2.6,
+        "instruction_following": 2.8,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 10
+      }
+    },
+    "loop_lora": {
+      "all/all": {
+        "n": 60,
+        "overall": 3.683333333333333,
+        "correctness": 2.433333333333333,
+        "fluency": 3.65,
+        "instruction_following": 2.6666666666666665,
+        "language_correct": 60,
+        "hallucination": 34,
+        "natural_stops": 60
+      },
+      "all/ur": {
+        "n": 30,
+        "overall": 3.3333333333333335,
+        "correctness": 2.3333333333333335,
+        "fluency": 3.6,
+        "instruction_following": 2.466666666666667,
+        "language_correct": 30,
+        "hallucination": 15,
+        "natural_stops": 30
+      },
+      "all/en": {
+        "n": 30,
+        "overall": 4.033333333333333,
+        "correctness": 2.533333333333333,
+        "fluency": 3.7,
+        "instruction_following": 2.8666666666666667,
+        "language_correct": 30,
+        "hallucination": 19,
+        "natural_stops": 30
+      },
+      "qa/all": {
+        "n": 20,
+        "overall": 3.4,
+        "correctness": 2.15,
+        "fluency": 3.4,
+        "instruction_following": 2.5,
+        "language_correct": 20,
+        "hallucination": 11,
+        "natural_stops": 20
+      },
+      "qa/ur": {
+        "n": 10,
+        "overall": 1.6,
+        "correctness": 1.3,
+        "fluency": 2.4,
+        "instruction_following": 1.7,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 10
+      },
+      "qa/en": {
+        "n": 10,
+        "overall": 5.2,
+        "correctness": 3,
+        "fluency": 4.4,
+        "instruction_following": 3.3,
+        "language_correct": 10,
+        "hallucination": 4,
+        "natural_stops": 10
+      },
+      "summarization/all": {
+        "n": 20,
+        "overall": 3.55,
+        "correctness": 2.85,
+        "fluency": 3.8,
+        "instruction_following": 2.25,
+        "language_correct": 20,
+        "hallucination": 10,
+        "natural_stops": 20
+      },
+      "summarization/ur": {
+        "n": 10,
+        "overall": 2.8,
+        "correctness": 2.8,
+        "fluency": 3.7,
+        "instruction_following": 1.9,
+        "language_correct": 10,
+        "hallucination": 3,
+        "natural_stops": 10
+      },
+      "summarization/en": {
+        "n": 10,
+        "overall": 4.3,
+        "correctness": 2.9,
+        "fluency": 3.9,
+        "instruction_following": 2.6,
+        "language_correct": 10,
+        "hallucination": 7,
+        "natural_stops": 10
+      },
+      "translation/all": {
+        "n": 20,
+        "overall": 4.1,
+        "correctness": 2.3,
+        "fluency": 3.75,
+        "instruction_following": 3.25,
+        "language_correct": 20,
+        "hallucination": 13,
+        "natural_stops": 20
+      },
+      "translation/ur": {
+        "n": 10,
+        "overall": 5.6,
+        "correctness": 2.9,
+        "fluency": 4.7,
+        "instruction_following": 3.8,
+        "language_correct": 10,
+        "hallucination": 5,
+        "natural_stops": 10
+      },
+      "translation/en": {
+        "n": 10,
+        "overall": 2.6,
+        "correctness": 1.7,
+        "fluency": 2.8,
+        "instruction_following": 2.7,
+        "language_correct": 10,
+        "hallucination": 8,
+        "natural_stops": 10
+      }
+    }
+  }
+}

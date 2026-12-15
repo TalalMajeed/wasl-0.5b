@@ -1,0 +1,78 @@
+{
+  "seq_len": 1024,
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "heldout": {
+    "urdu_val": {
+      "documents_used": 293,
+      "tokens": 262144,
+      "words": 84002,
+      "tokens_per_word": 3.121,
+      "exhausted": false
+    },
+    "urdu_test": {
+      "documents_used": 335,
+      "tokens": 262144,
+      "words": 84615,
+      "tokens_per_word": 3.098,
+      "exhausted": false
+    },
+    "english_val": {
+      "documents_used": 405,
+      "tokens": 262144,
+      "words": 198196,
+      "tokens_per_word": 1.323,
+      "exhausted": false
+    },
+    "english_test": {
+      "documents_used": 393,
+      "tokens": 262144,
+      "words": 200499,
+      "tokens_per_word": 1.307,
+      "exhausted": false
+    }
+  },
+  "runs": {
+    "cpt_u50": {
+      "urdu_share": 0.5,
+      "blocks": 10000,
+      "urdu_tokens": 5120000,
+      "english_tokens": 5120000,
+      "urdu_blocks_in_first_10pct": 503
+    },
+    "cpt_u75": {
+      "urdu_share": 0.75,
+      "blocks": 10000,
+      "urdu_tokens": 7680000,
+      "english_tokens": 2560000,
+      "urdu_blocks_in_first_10pct": 777
+    },
+    "cpt_u90": {
+      "urdu_share": 0.9,
+      "blocks": 10000,
+      "urdu_tokens": 9216000,
+      "english_tokens": 1024000,
+      "urdu_blocks_in_first_10pct": 890
+    },
+    "cpt_u100": {
+      "urdu_share": 1.0,
+      "blocks": 10000,
+      "urdu_tokens": 10240000,
+      "english_tokens": 0,
+      "urdu_blocks_in_first_10pct": 1000
+    }
+  },
+  "urdu_train_stream": {
+    "documents_used": 12028,
+    "tokens": 10240000,
+    "words": 3278454,
+    "tokens_per_word": 3.123,
+    "exhausted": false
+  },
+  "english_train_stream": {
+    "documents_used": 7464,
+    "tokens": 5120000,
+    "words": 3827700,
+    "tokens_per_word": 1.338,
+    "exhausted": false
+  }
+}

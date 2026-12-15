@@ -1,0 +1,28 @@
+{
+  "train": 71531,
+  "val": 500,
+  "steps": {
+    "dropped_duplicate": 130,
+    "dropped_empty": 3,
+    "dropped_eval_overlap": 3,
+    "dropped_too_long": 201,
+    "in_alpaca-cleaned": 15000,
+    "in_aya": 4598,
+    "in_urdu-instruct": 52770,
+    "kept_alpaca-cleaned": 14998,
+    "kept_aya": 4271,
+    "kept_category_alpaca": 14998,
+    "kept_category_aya": 4271,
+    "kept_category_classification": 4814,
+    "kept_category_ethics": 9158,
+    "kept_category_generation": 6051,
+    "kept_category_qa": 8323,
+    "kept_category_reasoning": 9760,
+    "kept_category_sentiment": 4499,
+    "kept_category_translation": 10157,
+    "kept_lang_en": 18799,
+    "kept_lang_ur": 53232,
+    "kept_tokens": 9972166,
+    "kept_urdu-instruct": 52762
+  }
+}

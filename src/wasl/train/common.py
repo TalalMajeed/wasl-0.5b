@@ -61,7 +61,7 @@ def training_arguments(train: TrainConfig, output_dir: Path, seed: int, n_eval: 
         eval_steps=train.eval_steps,
         save_strategy="steps",
         save_steps=train.save_steps,
-        save_total_limit=1,
+        save_total_limit=train.save_total_limit,
         bf16=prec["bf16"],
         fp16=prec["fp16"],
         seed=seed,

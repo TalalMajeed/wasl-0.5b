@@ -1,0 +1,28 @@
+{
+  "device": "mps",
+  "checkpoint": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_cpt_u75",
+  "checkpoint_sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002",
+  "prompt_sha256": "7ed15298a66348a1bd4e1de8621f6cdc701c9e5c6cde9ae5ef396622cbb86e26",
+  "new_token_limit": 256,
+  "repetition_penalty": 1.1,
+  "arms": [
+    "single",
+    "prefill_loop",
+    "decode_loop"
+  ],
+  "zero_based_layers": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "passes": 2,
+  "damping": 0.5,
+  "cache_policy": "commit the first substep only",
+  "decode_policy": {
+    "single": "single native pass",
+    "prefill_loop": "single native pass",
+    "decode_loop": "two damped passes over the same history"
+  },
+  "timing": "warmed batch size 1, rotated order"
+}

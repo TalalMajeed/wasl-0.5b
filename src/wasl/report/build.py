@@ -265,6 +265,22 @@ def _judge(cfg: ExperimentConfig, paths: ExperimentPaths, auto: dict, verdicts: 
                "Script language and chrF are computed without the judge.</p>"
                + _table(["Model", "Judged", "Overall /10", "Correct /5", "Fluency /5", "Follows /5",
                          "Right language (judge)", "Hallucinates", "Right language (script)", "chrF (translation)"], rows))
+    stop_rows = []
+    for m in models:
+        generations = {g["id"]: g for g in _jsonl(paths.outputs / "generations" / f"{m}.jsonl")}
+        if not any("finish_reason" in g for g in generations.values()):
+            continue
+        row = [m]
+        for language in ("ur", "en"):
+            reasons = [generations.get(p["id"], {}).get("finish_reason")
+                       for p in prompts if p["expected_lang"] == language]
+            measured = [reason for reason in reasons if reason in ("stop", "length")]
+            row.append(f"{measured.count('stop')}/{len(measured)}" if measured else "—")
+        stop_rows.append(row)
+    if stop_rows:
+        out.append("<h3>Natural stops by expected answer language</h3>"
+                   "<p>A natural stop occurs when the model emits an end token within the generation limit.</p>"
+                   + _table(["Model", "Urdu", "English"], stop_rows))
     if verdicts:
         cats = [f"{c[:3]}-{l}" for c in CATEGORIES for l in ("ur", "en")]
         series = []

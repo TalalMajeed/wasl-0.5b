@@ -1,0 +1,17 @@
+{
+  "model": "sft_base",
+  "path": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1-stop/models/sft_base",
+  "split": "test",
+  "urdu": {
+    "ppl": 9.3167,
+    "nll": 2.23181,
+    "tokens": 261888,
+    "bits_per_byte": 1.19514
+  },
+  "english": {
+    "ppl": 21.2998,
+    "nll": 3.0587,
+    "tokens": 261888,
+    "bits_per_byte": 0.97243
+  }
+}

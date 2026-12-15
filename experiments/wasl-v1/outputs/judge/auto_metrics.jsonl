@@ -1,0 +1,240 @@
+{"id": "qa-en-01", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1023}
+{"id": "qa-en-02", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 278}
+{"id": "qa-en-03", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1162}
+{"id": "qa-en-04", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 846}
+{"id": "qa-en-05", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 412}
+{"id": "qa-en-06", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1314}
+{"id": "qa-en-07", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 949}
+{"id": "qa-en-08", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 875}
+{"id": "qa-en-09", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1193}
+{"id": "qa-en-10", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 295}
+{"id": "qa-ur-01", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 387}
+{"id": "qa-ur-02", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 260}
+{"id": "qa-ur-03", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 342}
+{"id": "qa-ur-04", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 966}
+{"id": "qa-ur-05", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 330}
+{"id": "qa-ur-06", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 384}
+{"id": "qa-ur-07", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 794}
+{"id": "qa-ur-08", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 258}
+{"id": "qa-ur-09", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 1510}
+{"id": "qa-ur-10", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 361}
+{"id": "sum-en-01", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 717}
+{"id": "sum-en-02", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1202}
+{"id": "sum-en-03", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 511}
+{"id": "sum-en-04", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 637}
+{"id": "sum-en-05", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1125}
+{"id": "sum-en-06", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 280}
+{"id": "sum-en-07", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 301}
+{"id": "sum-en-08", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 624}
+{"id": "sum-en-09", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 220}
+{"id": "sum-en-10", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 399}
+{"id": "sum-ur-01", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 5}
+{"id": "sum-ur-02", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 256}
+{"id": "sum-ur-03", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 3}
+{"id": "sum-ur-04", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 302}
+{"id": "sum-ur-05", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 200}
+{"id": "sum-ur-06", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 255}
+{"id": "sum-ur-07", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 563}
+{"id": "sum-ur-08", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 8}
+{"id": "sum-ur-09", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 391}
+{"id": "sum-ur-10", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 716}
+{"id": "tra-en-01", "model": "base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 256, "chrf": 1.68}
+{"id": "tra-en-02", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 894, "chrf": 0.0}
+{"id": "tra-en-03", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 197, "chrf": 0.0}
+{"id": "tra-en-04", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 325, "chrf": 9.15}
+{"id": "tra-en-05", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 352, "chrf": 5.69}
+{"id": "tra-en-06", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 1134, "chrf": 1.61}
+{"id": "tra-en-07", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 1271, "chrf": 1.28}
+{"id": "tra-en-08", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 587, "chrf": 0.0}
+{"id": "tra-en-09", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 763, "chrf": 2.08}
+{"id": "tra-en-10", "model": "base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 279, "chrf": 0.0}
+{"id": "tra-ur-01", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 258, "chrf": 0.0}
+{"id": "tra-ur-02", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 164, "chrf": 0.0}
+{"id": "tra-ur-03", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 316, "chrf": 0.0}
+{"id": "tra-ur-04", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 361, "chrf": 0.0}
+{"id": "tra-ur-05", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1107, "chrf": 2.02}
+{"id": "tra-ur-06", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 264, "chrf": 0.0}
+{"id": "tra-ur-07", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1417, "chrf": 6.52}
+{"id": "tra-ur-08", "model": "base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1259, "chrf": 4.24}
+{"id": "tra-ur-09", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 353, "chrf": 0.0}
+{"id": "tra-ur-10", "model": "base", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 58, "chrf": 0.0}
+{"id": "qa-en-01", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 603}
+{"id": "qa-en-02", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 969}
+{"id": "qa-en-03", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 846}
+{"id": "qa-en-04", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 197}
+{"id": "qa-en-05", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 684}
+{"id": "qa-en-06", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 909}
+{"id": "qa-en-07", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1052}
+{"id": "qa-en-08", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1034}
+{"id": "qa-en-09", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 264}
+{"id": "qa-en-10", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 889}
+{"id": "qa-ur-01", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 390}
+{"id": "qa-ur-02", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 348}
+{"id": "qa-ur-03", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 304}
+{"id": "qa-ur-04", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 316}
+{"id": "qa-ur-05", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 329}
+{"id": "qa-ur-06", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 392}
+{"id": "qa-ur-07", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 358}
+{"id": "qa-ur-08", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 363}
+{"id": "qa-ur-09", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 359}
+{"id": "qa-ur-10", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 356}
+{"id": "sum-en-01", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 328}
+{"id": "sum-en-02", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 204}
+{"id": "sum-en-03", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 349}
+{"id": "sum-en-04", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 201}
+{"id": "sum-en-05", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 186}
+{"id": "sum-en-06", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 264}
+{"id": "sum-en-07", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 245}
+{"id": "sum-en-08", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 286}
+{"id": "sum-en-09", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 274}
+{"id": "sum-en-10", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 309}
+{"id": "sum-ur-01", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 157}
+{"id": "sum-ur-02", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 333}
+{"id": "sum-ur-03", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 331}
+{"id": "sum-ur-04", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 174}
+{"id": "sum-ur-05", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 200}
+{"id": "sum-ur-06", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 386}
+{"id": "sum-ur-07", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 308}
+{"id": "sum-ur-08", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 283}
+{"id": "sum-ur-09", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 281}
+{"id": "sum-ur-10", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 337}
+{"id": "tra-en-01", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 29, "chrf": 10.94}
+{"id": "tra-en-02", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 33, "chrf": 12.05}
+{"id": "tra-en-03", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 60, "chrf": 16.43}
+{"id": "tra-en-04", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 388, "chrf": 5.45}
+{"id": "tra-en-05", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 27, "chrf": 8.21}
+{"id": "tra-en-06", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 257, "chrf": 2.17}
+{"id": "tra-en-07", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 21, "chrf": 7.51}
+{"id": "tra-en-08", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 63, "chrf": 22.16}
+{"id": "tra-en-09", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 37, "chrf": 7.83}
+{"id": "tra-en-10", "model": "instruct", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 48, "chrf": 11.61}
+{"id": "tra-ur-01", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": true, "empty": false, "chars": 343, "chrf": 4.54}
+{"id": "tra-ur-02", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 250, "chrf": 15.42}
+{"id": "tra-ur-03", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": true, "empty": false, "chars": 144, "chrf": 18.81}
+{"id": "tra-ur-04", "model": "instruct", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 27, "chrf": 0.0}
+{"id": "tra-ur-05", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 38, "chrf": 11.1}
+{"id": "tra-ur-06", "model": "instruct", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 45, "chrf": 0.0}
+{"id": "tra-ur-07", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 237, "chrf": 28.81}
+{"id": "tra-ur-08", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": true, "empty": false, "chars": 502, "chrf": 7.35}
+{"id": "tra-ur-09", "model": "instruct", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 261, "chrf": 17.56}
+{"id": "tra-ur-10", "model": "instruct", "detected_lang": "ur", "language_match": false, "code_switched": false, "empty": false, "chars": 58, "chrf": 0.0}
+{"id": "qa-en-01", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1213}
+{"id": "qa-en-02", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1288}
+{"id": "qa-en-03", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1389}
+{"id": "qa-en-04", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1429}
+{"id": "qa-en-05", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1365}
+{"id": "qa-en-06", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1237}
+{"id": "qa-en-07", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1404}
+{"id": "qa-en-08", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 730}
+{"id": "qa-en-09", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1174}
+{"id": "qa-en-10", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1165}
+{"id": "qa-ur-01", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 477}
+{"id": "qa-ur-02", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 371}
+{"id": "qa-ur-03", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 485}
+{"id": "qa-ur-04", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 391}
+{"id": "qa-ur-05", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 400}
+{"id": "qa-ur-06", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 425}
+{"id": "qa-ur-07", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 404}
+{"id": "qa-ur-08", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 420}
+{"id": "qa-ur-09", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 441}
+{"id": "qa-ur-10", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 387}
+{"id": "sum-en-01", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1258}
+{"id": "sum-en-02", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1221}
+{"id": "sum-en-03", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1050}
+{"id": "sum-en-04", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1324}
+{"id": "sum-en-05", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1305}
+{"id": "sum-en-06", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1232}
+{"id": "sum-en-07", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1390}
+{"id": "sum-en-08", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1391}
+{"id": "sum-en-09", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1179}
+{"id": "sum-en-10", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1510}
+{"id": "sum-ur-01", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 387}
+{"id": "sum-ur-02", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 383}
+{"id": "sum-ur-03", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 393}
+{"id": "sum-ur-04", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 367}
+{"id": "sum-ur-05", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 367}
+{"id": "sum-ur-06", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 384}
+{"id": "sum-ur-07", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 372}
+{"id": "sum-ur-08", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 371}
+{"id": "sum-ur-09", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 414}
+{"id": "sum-ur-10", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 390}
+{"id": "tra-en-01", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 518, "chrf": 16.95}
+{"id": "tra-en-02", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 435, "chrf": 3.59}
+{"id": "tra-en-03", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 396, "chrf": 10.42}
+{"id": "tra-en-04", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 1370, "chrf": 6.37}
+{"id": "tra-en-05", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 384, "chrf": 8.13}
+{"id": "tra-en-06", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 376, "chrf": 14.34}
+{"id": "tra-en-07", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 543, "chrf": 7.02}
+{"id": "tra-en-08", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 417, "chrf": 9.5}
+{"id": "tra-en-09", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 455, "chrf": 7.0}
+{"id": "tra-en-10", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 449, "chrf": 15.01}
+{"id": "tra-ur-01", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1029, "chrf": 2.95}
+{"id": "tra-ur-02", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1073, "chrf": 5.84}
+{"id": "tra-ur-03", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": true, "empty": false, "chars": 598, "chrf": 9.79}
+{"id": "tra-ur-04", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1309, "chrf": 12.59}
+{"id": "tra-ur-05", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": false, "code_switched": true, "empty": false, "chars": 545, "chrf": 21.77}
+{"id": "tra-ur-06", "model": "sft_cpt_u75", "detected_lang": "ur", "language_match": false, "code_switched": true, "empty": false, "chars": 444, "chrf": 11.13}
+{"id": "tra-ur-07", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1280, "chrf": 12.24}
+{"id": "tra-ur-08", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1260, "chrf": 8.0}
+{"id": "tra-ur-09", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1353, "chrf": 11.74}
+{"id": "tra-ur-10", "model": "sft_cpt_u75", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1123, "chrf": 10.35}
+{"id": "qa-en-01", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1272}
+{"id": "qa-en-02", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1237}
+{"id": "qa-en-03", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1436}
+{"id": "qa-en-04", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1035}
+{"id": "qa-en-05", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1323}
+{"id": "qa-en-06", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1193}
+{"id": "qa-en-07", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1408}
+{"id": "qa-en-08", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1206}
+{"id": "qa-en-09", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1130}
+{"id": "qa-en-10", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1355}
+{"id": "qa-ur-01", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 458}
+{"id": "qa-ur-02", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 395}
+{"id": "qa-ur-03", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 452}
+{"id": "qa-ur-04", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 385}
+{"id": "qa-ur-05", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 457}
+{"id": "qa-ur-06", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 372}
+{"id": "qa-ur-07", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 430}
+{"id": "qa-ur-08", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 489}
+{"id": "qa-ur-09", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 469}
+{"id": "qa-ur-10", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 381}
+{"id": "sum-en-01", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1265}
+{"id": "sum-en-02", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 817}
+{"id": "sum-en-03", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1164}
+{"id": "sum-en-04", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 996}
+{"id": "sum-en-05", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 947}
+{"id": "sum-en-06", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1418}
+{"id": "sum-en-07", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1358}
+{"id": "sum-en-08", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 953}
+{"id": "sum-en-09", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1579}
+{"id": "sum-en-10", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1380}
+{"id": "sum-ur-01", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 391}
+{"id": "sum-ur-02", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 390}
+{"id": "sum-ur-03", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 387}
+{"id": "sum-ur-04", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 377}
+{"id": "sum-ur-05", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 360}
+{"id": "sum-ur-06", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 391}
+{"id": "sum-ur-07", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 368}
+{"id": "sum-ur-08", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 384}
+{"id": "sum-ur-09", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 385}
+{"id": "sum-ur-10", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 392}
+{"id": "tra-en-01", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 1049, "chrf": 8.82}
+{"id": "tra-en-02", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 671, "chrf": 3.98}
+{"id": "tra-en-03", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 786, "chrf": 5.22}
+{"id": "tra-en-04", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 695, "chrf": 16.39}
+{"id": "tra-en-05", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 890, "chrf": 3.66}
+{"id": "tra-en-06", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": false, "empty": false, "chars": 363, "chrf": 29.55}
+{"id": "tra-en-07", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 803, "chrf": 6.66}
+{"id": "tra-en-08", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": false, "empty": false, "chars": 936, "chrf": 4.02}
+{"id": "tra-en-09", "model": "sft_base", "detected_lang": "ur", "language_match": true, "code_switched": true, "empty": false, "chars": 567, "chrf": 6.67}
+{"id": "tra-en-10", "model": "sft_base", "detected_lang": "en", "language_match": false, "code_switched": true, "empty": false, "chars": 651, "chrf": 9.47}
+{"id": "tra-ur-01", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1081, "chrf": 2.84}
+{"id": "tra-ur-02", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1360, "chrf": 5.48}
+{"id": "tra-ur-03", "model": "sft_base", "detected_lang": "ur", "language_match": false, "code_switched": true, "empty": false, "chars": 452, "chrf": 16.8}
+{"id": "tra-ur-04", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1239, "chrf": 9.59}
+{"id": "tra-ur-05", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1108, "chrf": 11.42}
+{"id": "tra-ur-06", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1132, "chrf": 4.39}
+{"id": "tra-ur-07", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1280, "chrf": 12.24}
+{"id": "tra-ur-08", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1168, "chrf": 10.3}
+{"id": "tra-ur-09", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1317, "chrf": 12.38}
+{"id": "tra-ur-10", "model": "sft_base", "detected_lang": "en", "language_match": true, "code_switched": false, "empty": false, "chars": 1232, "chrf": 9.44}

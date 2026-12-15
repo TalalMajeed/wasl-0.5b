@@ -1,0 +1,17 @@
+{
+  "model": "cpt_u90",
+  "path": "/Users/saadkhan/Desktop/Nust/Semester 7/LLM/wasl-0.5b/experiments/wasl-v1/models/cpt_u90",
+  "split": "test",
+  "urdu": {
+    "ppl": 5.6018,
+    "nll": 1.72309,
+    "tokens": 261888,
+    "bits_per_byte": 0.92272
+  },
+  "english": {
+    "ppl": 20.2479,
+    "nll": 3.00805,
+    "tokens": 261888,
+    "bits_per_byte": 0.95633
+  }
+}

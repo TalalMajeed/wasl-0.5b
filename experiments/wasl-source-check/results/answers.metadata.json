@@ -1,0 +1,12 @@
+{
+  "device": "mps",
+  "prompt_sha256": "7ed15298a66348a1bd4e1de8621f6cdc701c9e5c6cde9ae5ef396622cbb86e26",
+  "max_generated_tokens_per_call": 256,
+  "repetition_penalty": 1.1,
+  "arms": [
+    "single",
+    "unchecked_rewrite",
+    "checked_rewrite"
+  ],
+  "latency": "single-request warm timings on this device with shared first draft"
+}
