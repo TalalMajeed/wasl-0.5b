@@ -112,7 +112,7 @@ def H(text):
 
 def P(text):
     _fill(e := copy.deepcopy(EX["p"]), text)
-    add(e)
+    return add(e)
 
 
 def B(text, level=0):
@@ -380,6 +380,9 @@ P("Claude helped write the code, phone app and original report. Claude Sonnet 5.
   "replay more than halves Urdu perplexity with little change in English, and both SFT variants used the expected "
   "language on all 60 test prompts. The FP16 demo passed the four curated examples in local Chrome. Translation "
   "fidelity and factual accuracy remain open problems.")
+
+loop = P("**Loop-trained research prototype. **The rank-16 loop-trained LoRA repeated layers 10–13 during prefill and decoding. On 60 bilingual prompts it scored 3.68/10 versus 3.45/10 for the original adapter. The paired 95% interval for the difference was −0.17 to +0.62. The adapters differed in trainable layer coverage and inference depth, so the comparison cannot isolate the effect of looping. The demo uses the stop-calibrated checkpoint at native depth. ")
+add_link(loop, "Six-model benchmark", "https://github.com/TalalMajeed/wasl-0.5b/blob/main/experiments/wasl-v1-six-models/ranking.md")
 
 H("11. References:")
 for i, ref in enumerate([
