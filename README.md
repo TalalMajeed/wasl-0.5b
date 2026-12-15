@@ -9,31 +9,35 @@ Assignment 01 Urdu corpus with an English replay buffer, then supervised fine-tu
 untouched base model and with Qwen2.5-0.5B-Instruct on held-out perplexity and on an
 LLM-as-a-judge evaluation of 60 bilingual prompts, then quantised for on-device use.
 
-**Start here:** `CLAUDE.md` is the full hand-over (spec mapping, every stage, how to
-run the real experiment on Colab, what is left). The spec is `submission/Semester Project.pdf`.
+## Results and demos
 
-| Status | |
+| Experiment | What to look for |
 |---|---|
-| Code for every stage | done; `experiments/smoke` ran end to end on an Apple M4 |
-| `experiments/wasl-v1` (the real results) | configured, to run on a Colab GPU (`notebooks/colab_wasl.ipynb`) |
-| Weights on the Hub, technical report, phone app | after wasl-v1 |
+| [Full CPT and SFT run](experiments/wasl-v1/report.html) | Held-out Urdu perplexity fell from 13.36 for Qwen2.5-0.5B Base to 5.79 after CPT with 75% Urdu. English perplexity was 20.05 for the base and 19.95 after CPT. |
+| [Stop-token calibration](experiments/wasl-v1-stop/report.html) | Both Wasl SFT variants stopped naturally on all 60 bilingual prompts. The mean judge-score difference for CPT followed by SFT versus direct SFT was −0.05 points (95% paired bootstrap interval −0.60 to +0.42). |
+| [Source-checked summarization](experiments/wasl-source-check/README.md) | The checker returned labeled source excerpts for 58 of 60 passages. The loop-trained LoRA delivered two complete sentences on 25 of 60 passages, versus 11 for the unchanged checkpoint. See the linked factuality estimates and manual audits. |
+| [Six-model benchmark](experiments/wasl-v1-six-models/ranking.md) | The loop-trained LoRA ranked first on the 60-prompt set at 3.68/10 versus 3.45/10 for the original LoRA. The 95% paired bootstrap interval for the difference was −0.17 to +0.62. |
 
-**Who does what.** Saad Khan runs every experiment, uploads the final weights to Google
-Drive for Talal, and runs the quantisation (`scripts/11_quantize.py`). Talal then builds
-and compiles the phone app and the on-device demo. Details in `CLAUDE.md` section 0.
+- [Technical report](submission/CS417_Wasl-0.5B_Report.pdf) and [course specification](submission/Semester%20Project.pdf)
+- [Browser demo](https://talalcoder-wasl-0-5b-demo.static.hf.space/index.html), [local Gradio demo](demo/README.md), and [Flutter app](mobile/README.md)
+- Hugging Face weights for [Wasl-0.5B](https://huggingface.co/TalalCoder/Wasl-0.5B), [CPT](https://huggingface.co/TalalCoder/Wasl-0.5B-CPT), and [GGUF](https://huggingface.co/TalalCoder/Wasl-0.5B-GGUF)
+
+Saad Khan ran the training and evaluation experiments. Muhammad Talal Majeed built
+the on-device app and browser demo.
+See [the project handover](CLAUDE.md) for responsibilities and reproduction steps.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `scripts/NN_*.py` | Thin, numbered entry points. Run them in order. Each takes `-e <experiment>`. |
+| `scripts/NN_*.py` | Numbered entry points. The main training pipeline uses `-e <experiment>`. Evaluation pilots have their own arguments. |
 | `src/wasl/` | The implementation each script calls (data, train, eval, report, publish, deploy, demo). |
 | `experiments/<name>/config.yaml` | Every setting of one experiment (validated by `src/wasl/config.py`). |
 | `experiments/<name>/run_log.jsonl` | Which scripts ran, in which order, with arguments, device, commit and outputs. |
 | `experiments/<name>/report.html` | Deterministic report of every result in the folder (rebuilt by script 09). |
 | `experiments/<name>/{data,outputs,models}/` | What the scripts produced. Large files are git-ignored. |
 | `notebooks/colab_wasl.ipynb` | Runs the full experiment on a Colab GPU. |
-| `submission/` | The project specification, and later the report and slides. |
+| `submission/` | Project specification, technical report, and report sources. |
 | `src/wasl/corpus/`, `src/wasl/tokenizer/` | Assignment 01: corpus collection and cleaning, and our Urdu BPE tokenizer (see `src/wasl/tokenizer/A1_README.md`). |
 | `CLAUDE.md` | Hand-over and standing rules for people and coding agents. |
 
@@ -54,6 +58,10 @@ and compiles the phone app and the on-device demo. Details in `CLAUDE.md` sectio
 | 10 | `10_publish_to_hub.py` | Merged model and model card to the Hugging Face Hub |
 | 11 | `11_quantize.py` | GGUF f16 / q8_0 / q4_k_m with perplexity and speed per level |
 | 12 | `12_launch_demo.py` | Gradio bilingual chat |
+| 13 | `13_calibrate_sft_stop.py` | Fit the ChatML stop-token row for saved SFT runs |
+| 14–15 | `14_source_checked_summaries.py`, `15_compare_source_checked.py` | Run and score the bilingual source-check benchmark |
+| 16–17 | `16_compare_prefill_loop.py`, `17_train_loop_lora.py` | Compare layer looping and train a loop-aware LoRA adapter |
+| 18 | `18_rank_saved_adapters.py` | Compare the saved adapters with the four reference models |
 
 ## Run
 

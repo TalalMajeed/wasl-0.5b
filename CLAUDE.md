@@ -17,6 +17,18 @@ When Saad finishes, the hand-back to Talal is: a Drive link containing
 `experiments/wasl-v1/` with its `report.html`. Saad: tell Talal the link and
 the commit hash.
 
+## Current project status
+
+The full Mac and Colab experiment record is now in the repository. Start with the
+[full training run](experiments/wasl-v1/report.html),
+[stop-token calibration](experiments/wasl-v1-stop/report.html),
+[six-model benchmark](experiments/wasl-v1-six-models/ranking.md), and
+[source-checked summarization experiments](experiments/wasl-source-check/README.md).
+The final [technical report](submission/CS417_Wasl-0.5B_Report.pdf),
+[Flutter app](mobile/README.md), and [demos](demo/README.md) are available.
+The Hugging Face releases are under [TalalCoder](https://huggingface.co/TalalCoder).
+The run instructions below are retained for reproduction.
+
 ## 1. What this project is
 
 CS-417 Large Language Models, NUST SEECS, semester group project.
@@ -54,13 +66,13 @@ GGUF files; Talal builds the app.
 | SFT with a standard chat template (ChatML), language consistency | `src/wasl/train/sft.py`, `src/wasl/chat.py` via `scripts/05_train_sft.py` | done, verified in `smoke` |
 | PPL on held-out Urdu before and after CPT | `src/wasl/eval/perplexity.py` via `scripts/06_evaluate_perplexity.py` | done, verified in `smoke` |
 | LLM-as-a-judge on 50+ bilingual prompts (QA, summarisation, translation) vs base and Instruct | `src/wasl/eval/prompts_v1.jsonl` (60 prompts), `generate.py`, `judge.py` via scripts 07, 08 | done; judge needs an API key (see 7) |
-| Q1: more Urdu → better Urdu, worse English? | `experiments/wasl-v1`: `cpt_u50/75/90/100`, report section "Question 1" | **to run** |
-| Q2: CPT→SFT vs direct SFT? | `experiments/wasl-v1`: `sft_cpt_u75` vs `sft_base`, report section "Question 2" | **to run** |
+| Q1: more Urdu → better Urdu, worse English? | `experiments/wasl-v1`: `cpt_u50/75/90/100`, report section "Question 1" | complete |
+| Q2: CPT→SFT vs direct SFT? | `experiments/wasl-v1`: `sft_cpt_u75` vs `sft_base`, report section "Question 2" | complete |
 | Deliverable 1: clean reproducible code (transformers, peft, trl) | this repository | done |
-| Deliverable 2: weights on the Hugging Face Hub | `scripts/10_publish_to_hub.py` | **to do** after wasl-v1 |
-| Deliverable 3: 4-6 page technical report | `submission/` (see section 10) | **to do** |
+| Deliverable 2: weights on the Hugging Face Hub | `scripts/10_publish_to_hub.py` | [published](https://huggingface.co/TalalCoder/Wasl-0.5B) |
+| Deliverable 3: 4-6 page technical report | `submission/` (see section 10) | [published in the repository](submission/CS417_Wasl-0.5B_Report.pdf) |
 | Deliverable 4: live demo (Gradio or Streamlit) | `scripts/12_launch_demo.py` | done (Gradio) |
-| Stretch: on-device phone demo | `scripts/11_quantize.py` (Saad) + a phone app (Talal), section 9 | quantise script written, untested; app is Talal's |
+| Stretch: on-device phone demo | `scripts/11_quantize.py` (Saad) + a phone app (Talal), section 9 | [quantization results](submission/report/quant-results.json) and [app](mobile/README.md) available |
 
 ## 3. Repository layout and the rules that keep it clean
 
@@ -149,8 +161,8 @@ MacBook Air M4 (16 GB, MPS).
 | 07 | `python scripts/07_generate_responses.py -e E [--models ...]` | prompts_v1 | `E/outputs/generations/<model>.jsonl` | 73 s for 4 models |
 | 08 | `python scripts/08_judge_responses.py -e E [--auto-only]` | generations | `E/outputs/judge/{auto_metrics,verdicts}.jsonl` | judge: API time |
 | 09 | `python scripts/09_build_report.py -e E` | the whole folder | `E/report.html` | < 1 s |
-| 10 | `python scripts/10_publish_to_hub.py -e E --run R --repo talalmajeed/Wasl-0.5B [--public]` | `E/models/R` | Hub repo + README model card | |
-| 11 | `python scripts/11_quantize.py -e E [--run R]` | `E/models/R` | `E/models/gguf/*.gguf`, `E/outputs/quant/results.json` | untested |
+| 10 | `python scripts/10_publish_to_hub.py -e E --run R --repo TalalCoder/Wasl-0.5B [--public]` | `E/models/R` | Hub repo + README model card | |
+| 11 | `python scripts/11_quantize.py -e E [--run R]` | `E/models/R` | `E/models/gguf/*.gguf`, `E/outputs/quant/results.json` | tested on Apple M4 |
 | 12 | `python scripts/12_launch_demo.py -e E [--models R instruct] [--share]` | models | Gradio on :7860 | verified |
 
 What each stage does, in detail:
@@ -266,8 +278,7 @@ These strengthen the report; do them if time and GPU allow, most important first
 `eval.judge.model` is any Pydantic AI model string, e.g.
 `anthropic:claude-sonnet-5-5` (env `ANTHROPIC_API_KEY`), `openai:<model>`
 (`OPENAI_API_KEY`), `google-gla:<model>` (`GEMINI_API_KEY`),
-`openrouter:<model>` (`OPENROUTER_API_KEY`). Talal has not yet said which key
-the team will use; ask him. `wasl-v1` judges 4 models × 60 prompts = 240 calls
+`openrouter:<model>` (`OPENROUTER_API_KEY`). `wasl-v1` judges 4 models × 60 prompts = 240 calls
 (a few dollars at most). Use one judge model for the whole experiment and name
 it in the report. Without a key, `--auto-only` still gives language and chrF
 numbers. The rubric is `RUBRIC` in `src/wasl/eval/judge.py`; if you change it,
@@ -281,12 +292,12 @@ experiment instead.
 
 ## 8. Hugging Face Hub (deliverable 2)
 
-Talal's Hub account is **`talalmajeed`**. After wasl-v1:
+The release namespace is **`TalalCoder`**. To reproduce the Hub upload after wasl-v1:
 
 ```bash
 export HF_TOKEN=...   # write token from Talal
-python scripts/10_publish_to_hub.py -e wasl-v1 --run sft_cpt_u75 --repo talalmajeed/Wasl-0.5B
-python scripts/10_publish_to_hub.py -e wasl-v1 --run cpt_u75 --repo talalmajeed/Wasl-0.5B-CPT
+python scripts/10_publish_to_hub.py -e wasl-v1 --run sft_cpt_u75 --repo TalalCoder/Wasl-0.5B
+python scripts/10_publish_to_hub.py -e wasl-v1 --run cpt_u75 --repo TalalCoder/Wasl-0.5B-CPT
 ```
 
 Repos are private by default; `--public` only when Talal says so. The model
@@ -303,7 +314,7 @@ Plan (agreed with Talal as the "amaze the class" element):
    llama.cpp (`brew install llama.cpp` on macOS gives the binaries; the convert
    script comes from a clone of github.com/ggml-org/llama.cpp at `~/llama.cpp`
    or `LLAMA_CPP_DIR`; the script prints the clone command if it is missing).
-   **Not yet run end to end.**
+   The final report uses the [recorded Apple M4 quantization run](submission/report/quant-results.json).
    **Saad runs this step** and uploads the GGUF files and
    `experiments/wasl-v1/outputs/quant/results.json` (committed) with the weights.
 2. **Talal builds the phone app** (Flutter or similar, with llama.cpp bindings)
@@ -360,7 +371,7 @@ Plan (agreed with Talal as the "amaze the class" element):
 
 ## 13. Git
 
-- Remote: `git@github.com:TalalMajeed/wasl-0.5b.git` (private). Saad
+- Remote: `git@github.com:TalalMajeed/wasl-0.5b.git`. Saad
   (`saadkhan10123`) is a collaborator, added by Talal.
 - Branch for work: `exp/<name>` or `feat/<slug>`; merge to `main` by PR.
 - Never commit data, models, checkpoints, GGUF files, `.env` or keys. The
