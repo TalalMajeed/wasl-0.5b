@@ -17,6 +17,8 @@ flutter run
 The [F16 weights](https://huggingface.co/SadCan/Wasl-0.5B-GGUF/blob/main/wasl-0.5b-f16.gguf)
 are bundled with the build. Android needs room for a second copy on first launch.
 Budget additional memory for the runtime and context cache.
+Local Chrome passed the four presentation prompts with the same weights.
+The FP16 Flutter build awaits validation on a physical phone.
 
 iOS needs iOS 16.4 or later. On the iOS simulator llama.cpp runs on the CPU only (no Metal), so measure
 speed on a real phone. The first iOS build compiles llama.cpp and takes a few minutes.

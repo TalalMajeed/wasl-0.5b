@@ -26,7 +26,9 @@ The full Mac and Colab experiment record is now in the repository. Start with th
 [source-checked summarization experiments](experiments/wasl-source-check/README.md).
 The final [technical report](submission/CS417_Wasl-0.5B_Report.pdf),
 [Flutter app](mobile/README.md), and [demos](demo/README.md) are available.
-The Hugging Face releases are under [TalalCoder](https://huggingface.co/TalalCoder).
+Saad maintains the [model releases and research adapters](https://huggingface.co/SadCan/models).
+The browser and Flutter source builds use FP16. See the [Mac scorecards](experiments/mac-translation-baseline/report.md)
+and [demo walkthrough](demo/README.md#presentation-walkthrough).
 The run instructions below are retained for reproduction.
 
 ## 1. What this project is
@@ -69,7 +71,7 @@ GGUF files; Talal builds the app.
 | Q1: more Urdu → better Urdu, worse English? | `experiments/wasl-v1`: `cpt_u50/75/90/100`, report section "Question 1" | complete |
 | Q2: CPT→SFT vs direct SFT? | `experiments/wasl-v1`: `sft_cpt_u75` vs `sft_base`, report section "Question 2" | complete |
 | Deliverable 1: clean reproducible code (transformers, peft, trl) | this repository | done |
-| Deliverable 2: weights on the Hugging Face Hub | `scripts/10_publish_to_hub.py` | [published](https://huggingface.co/TalalCoder/Wasl-0.5B) |
+| Deliverable 2: weights on the Hugging Face Hub | `scripts/10_publish_to_hub.py` | [published](https://huggingface.co/SadCan/Wasl-0.5B) |
 | Deliverable 3: 4-6 page technical report | `submission/` (see section 10) | [published in the repository](submission/CS417_Wasl-0.5B_Report.pdf) |
 | Deliverable 4: live demo (Gradio or Streamlit) | `scripts/12_launch_demo.py` | done (Gradio) |
 | Stretch: on-device phone demo | `scripts/11_quantize.py` (Saad) + a phone app (Talal), section 9 | [quantization results](submission/report/quant-results.json) and [app](mobile/README.md) available |
@@ -161,7 +163,7 @@ MacBook Air M4 (16 GB, MPS).
 | 07 | `python scripts/07_generate_responses.py -e E [--models ...]` | prompts_v1 | `E/outputs/generations/<model>.jsonl` | 73 s for 4 models |
 | 08 | `python scripts/08_judge_responses.py -e E [--auto-only]` | generations | `E/outputs/judge/{auto_metrics,verdicts}.jsonl` | judge: API time |
 | 09 | `python scripts/09_build_report.py -e E` | the whole folder | `E/report.html` | < 1 s |
-| 10 | `python scripts/10_publish_to_hub.py -e E --run R --repo TalalCoder/Wasl-0.5B [--public]` | `E/models/R` | Hub repo + README model card | |
+| 10 | `python scripts/10_publish_to_hub.py -e E --run R --repo SadCan/Wasl-0.5B [--public]` | `E/models/R` | Hub repo + README model card | |
 | 11 | `python scripts/11_quantize.py -e E [--run R]` | `E/models/R` | `E/models/gguf/*.gguf`, `E/outputs/quant/results.json` | tested on Apple M4 |
 | 12 | `python scripts/12_launch_demo.py -e E [--models R instruct] [--share]` | models | Gradio on :7860 | verified |
 
@@ -292,22 +294,23 @@ experiment instead.
 
 ## 8. Hugging Face Hub (deliverable 2)
 
-The release namespace is **`TalalCoder`**. To reproduce the Hub upload after wasl-v1:
+The weights and research artifacts are public under **`SadCan`**.
+To reproduce the release from the corresponding checkpoints:
 
 ```bash
-export HF_TOKEN=...   # write token from Talal
-python scripts/10_publish_to_hub.py -e wasl-v1 --run sft_cpt_u75 --repo TalalCoder/Wasl-0.5B
-python scripts/10_publish_to_hub.py -e wasl-v1 --run cpt_u75 --repo TalalCoder/Wasl-0.5B-CPT
+export HF_TOKEN=...   # write token for your target account
+python scripts/10_publish_to_hub.py -e wasl-v1-stop --run sft_cpt_u75 --repo SadCan/Wasl-0.5B
+python scripts/10_publish_to_hub.py -e wasl-v1 --run cpt_u75 --repo SadCan/Wasl-0.5B-CPT
 ```
 
-Repos are private by default; `--public` only when Talal says so. The model
-card (`src/wasl/publish/hub.py`) is generated from the experiment's
-perplexities. Uploading is outward-facing: get Talal's go-ahead first.
+New repositories are private by default. The upload script generates the model
+card from the experiment’s perplexities. Saad owns the release artifacts and
+Talal owns demo integration.
 
 ## 9. The showpiece: Wasl on a phone
 
 Plan (agreed with Talal as the "amaze the class" element):
-1. `scripts/11_quantize.py -e wasl-v1 --run sft_cpt_u75` converts the merged
+1. `scripts/11_quantize.py -e wasl-v1-stop --run sft_cpt_u75` converts the merged
    model to GGUF (f16) with llama.cpp's `convert_hf_to_gguf.py`, then
    quantises to q8_0, q4_k_m and q4_0, and measures Urdu/English perplexity
    (`llama-perplexity`) and generation speed (`llama-bench`) for each. Needs
@@ -315,8 +318,8 @@ Plan (agreed with Talal as the "amaze the class" element):
    script comes from a clone of github.com/ggml-org/llama.cpp at `~/llama.cpp`
    or `LLAMA_CPP_DIR`; the script prints the clone command if it is missing).
    The final report uses the [recorded Apple M4 quantization run](submission/report/quant-results.json).
-   **Saad runs this step** and uploads the GGUF files and
-   `experiments/wasl-v1/outputs/quant/results.json` (committed) with the weights.
+   Saad published the variants in the [GGUF repository](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+   Use the FP16 file for deployment and the smaller builds for research comparison.
 2. **Talal builds the phone app** (Flutter or similar, with llama.cpp bindings)
    that bundles the F16 GGUF (994 MB) and chats fully offline, Urdu
    right-to-left in Nastaliq, and compiles it. Not Saad's job; do not build it.

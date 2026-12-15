@@ -45,7 +45,7 @@ fig, ax = canvas(11, 3.4)
 bw, bh, y = 17, 11, 14
 xs = [2, 24, 46, 68, 90]
 labels = ["Qwen2.5-0.5B\nbase", "Continual\npre-training\n(LoRA)", "Supervised\nfine-tuning\n(ChatML)",
-          "Wasl-0.5B\n(merged)", "GGUF q4_k_m\non the phone"]
+          "Wasl-0.5B\n(merged)", "FP16 GGUF\nfor deployment"]
 for x, t in zip(xs, labels):
     box(ax, x, y, bw, bh, t, 13)
 for a, b in zip(xs, xs[1:]):
@@ -132,7 +132,7 @@ save(fig, "chart-judge.png")
 fig, ax = canvas(11, 3)
 y, bh = 9, 12
 items = [(1, 20, "Flutter UI\n(Urdu RTL)"), (26, 20, "llamadart\n(Dart FFI)"), (51, 22, "llama.cpp\n(CPU or Metal)"),
-         (79, 30, "wasl-0.5b-q4_k_m.gguf\nin the app bundle")]
+         (79, 30, "wasl-0.5b-f16.gguf\nin the app bundle")]
 for x, w, t in items:
     box(ax, x, y, w, bh, t, 13)
 for (x1, w1, _), (x2, _, _) in zip(items, items[1:]):
@@ -141,7 +141,7 @@ ax.text(55, 2.5, "Everything runs on the phone: no network calls after installat
 save(fig, "diag-app.png")
 
 # Figure: quantisation trade-off (only once results.json exists)
-q = STOP / "outputs/quant/results.json"
+q = Path(__file__).with_name("quant-results.json")
 if q.exists():
     v = json.loads(q.read_text())["variants"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))

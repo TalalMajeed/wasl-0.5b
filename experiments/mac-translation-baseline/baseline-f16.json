@@ -1,0 +1,1684 @@
+{
+  "recorded_at_utc": "2026-12-15T14:10:16.002576+00:00",
+  "host": {
+    "system": "Darwin",
+    "macos": "27.2.1",
+    "architecture": "arm64",
+    "logical_cpus": 10
+  },
+  "prompts_sha256": "4ca1dc2fa236fa4043f6d54b157018fc32f35ffa52af323f7386581258f2fb06",
+  "models": {
+    "gradio": {
+      "repo": "SadCan/Wasl-0.5B",
+      "sha256": "21ac220ef1406eb8edfd5e22a6ddcca14c2f829b3c9c2157b842634f9c7f0002"
+    },
+    "browser": {
+      "repo": "SadCan/Wasl-0.5B-GGUF",
+      "variant": "f16",
+      "sha256": "732252181ecefa6ac6706bcd1b72719ee7401f6498f791a3d241c23b88ef59f5"
+    }
+  },
+  "runs": {
+    "gradio": {
+      "one_token_probe": {
+        "text": "آ",
+        "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+        "prompt_tokens": 33,
+        "generated_tokens": 1,
+        "finish_reason": "length",
+        "first_text_ms": 109.42745802458376,
+        "elapsed_ms": 109.44675002247095,
+        "decode": {
+          "max_new_tokens": 1,
+          "temperature": 0,
+          "repetition_penalty": 1.1,
+          "stop_tokens": [
+            "<|im_end|>",
+            "<|endoftext|>"
+          ]
+        },
+        "runtime": {
+          "transformers": "4.57.6",
+          "torch": "2.15.0",
+          "gradio": "6.17.3",
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "threads": 2
+        }
+      },
+      "smoke": [
+        {
+          "id": "smoke-en",
+          "lang": "en",
+          "expected_lang": "ur",
+          "source": "The weather is very pleasant today.",
+          "reference": "آج موسم بہت خوشگوار ہے۔",
+          "text": "آج موسم بہت خوشگوار ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 16,
+          "finish_reason": "stop",
+          "first_text_ms": 226.1034999974072,
+          "elapsed_ms": 1154.3311659479514,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          }
+        },
+        {
+          "id": "smoke-ur",
+          "lang": "ur",
+          "expected_lang": "en",
+          "source": "لاہور اپنے کھانوں کے لیے مشہور ہے۔",
+          "reference": "Lahore is famous for its food.",
+          "text": "Lahore is famous for its food.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: لاہور اپنے کھانوں کے لیے مشہور ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 73,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 324.7755409684032,
+          "elapsed_ms": 805.1880829734728,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          }
+        }
+      ],
+      "translations": [
+        {
+          "id": "tra-en-01",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "آج موسم بہت خوشگوار ہے۔",
+          "source": "The weather is very pleasant today.",
+          "text": "آج موسم بہت خوشگوار ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 16,
+          "finish_reason": "stop",
+          "first_text_ms": 227.75837499648333,
+          "elapsed_ms": 1127.2971669677645,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 23,
+          "chrf": 100.0
+        },
+        {
+          "id": "tra-en-02",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "جاتے وقت براہِ کرم دروازہ بند کر دیں۔",
+          "source": "Please close the door when you leave.",
+          "text": "جی ہمیشہ کسی بھی مدد کے لئے پورا چھوڑنا چاہیے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Please close the door when you leave.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 38,
+          "finish_reason": "stop",
+          "first_text_ms": 228.21049997583032,
+          "elapsed_ms": 2577.1725829690695,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 46,
+          "chrf": 12.28
+        },
+        {
+          "id": "tra-en-03",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "میرا بھائی یونیورسٹی میں انجینئرنگ پڑھ رہا ہے۔",
+          "source": "My brother is studying engineering at the university.",
+          "text": "میرے بیٹی اس کامیابی کے لئے گریجویشن میں پڑھ رہی ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: My brother is studying engineering at the university.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 35,
+          "generated_tokens": 40,
+          "finish_reason": "stop",
+          "first_text_ms": 291.18241707328707,
+          "elapsed_ms": 2717.1252500265837,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 52,
+          "chrf": 22.27
+        },
+        {
+          "id": "tra-en-04",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "کتابیں پڑھنے سے ہمارا علم اور تخیل بہتر ہوتا ہے۔",
+          "source": "Reading books improves our knowledge and imagination.",
+          "text": "کتابیں پڑھنا ہمارے علم اور جذبات کو بہتر بناتا ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Reading books improves our knowledge and imagination.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 31,
+          "finish_reason": "stop",
+          "first_text_ms": 356.2791250878945,
+          "elapsed_ms": 2069.1547919996083,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 50,
+          "chrf": 46.4
+        },
+        {
+          "id": "tra-en-05",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ٹرین آٹھ بجے اسٹیشن سے روانہ ہوگی۔",
+          "source": "The train will leave the station at eight o'clock.",
+          "text": "ٹرین پہلے چھٹی کو مکمل کرنے کا موقع ملا۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The train will leave the station at eight o'clock.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 37,
+          "generated_tokens": 27,
+          "finish_reason": "stop",
+          "first_text_ms": 300.7178750121966,
+          "elapsed_ms": 1841.5167909115553,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 40,
+          "chrf": 14.13
+        },
+        {
+          "id": "tra-en-06",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ہمیں اپنے بزرگوں کا احترام کرنا چاہیے اور ان کی مدد کرنی چاہیے۔",
+          "source": "We should respect our elders and help them.",
+          "text": "ہمیں ہر اچھا دوست کے ساتھ ملکت کرنی چاہئیں۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: We should respect our elders and help them.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 35,
+          "generated_tokens": 35,
+          "finish_reason": "stop",
+          "first_text_ms": 377.31591693591326,
+          "elapsed_ms": 2386.256832978688,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 43,
+          "chrf": 19.66
+        },
+        {
+          "id": "tra-en-07",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "اچھی صحت کے لیے صاف پانی ضروری ہے۔",
+          "source": "Clean water is essential for good health.",
+          "text": "صحت کے لیے سمندر مفید ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Clean water is essential for good health.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 18,
+          "finish_reason": "stop",
+          "first_text_ms": 237.40008298773319,
+          "elapsed_ms": 1249.1050000535324,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 25,
+          "chrf": 30.01
+        },
+        {
+          "id": "tra-en-08",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "وہ پانچ سال سے اسپتال میں کام کر رہی ہے۔",
+          "source": "She has been working at the hospital for five years.",
+          "text": "وہ یونیورسٹی میں تعلیم حاصل کر رہی ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: She has been working at the hospital for five years.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 37,
+          "generated_tokens": 30,
+          "finish_reason": "stop",
+          "first_text_ms": 225.8427090710029,
+          "elapsed_ms": 2014.4914170959964,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 38,
+          "chrf": 27.7
+        },
+        {
+          "id": "tra-en-09",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ہفتے کے آخر میں بازار میں بہت رش ہوتا ہے۔",
+          "source": "The market is crowded on weekends.",
+          "text": "کاروبار بہت پھولے گیا ہے اس کے دوران۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The market is crowded on weekends.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 26,
+          "finish_reason": "stop",
+          "first_text_ms": 357.301166979596,
+          "elapsed_ms": 1808.170250034891,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 37,
+          "chrf": 14.43
+        },
+        {
+          "id": "tra-en-10",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ٹیکنالوجی نے رابطے کو تیز اور آسان بنا دیا ہے۔",
+          "source": "Technology has made communication faster and easier.",
+          "text": "ٹیکنالوجی نے مواصلات کو سرگرم اور بہتر بنایا ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Technology has made communication faster and easier.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 31,
+          "finish_reason": "stop",
+          "first_text_ms": 557.4044589884579,
+          "elapsed_ms": 2106.378166936338,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 48,
+          "chrf": 40.36
+        },
+        {
+          "id": "tra-ur-01",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "I like tea very much.",
+          "source": "مجھے چائے بہت پسند ہے۔",
+          "text": "I really like tea.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: مجھے چائے بہت پسند ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 66,
+          "generated_tokens": 6,
+          "finish_reason": "stop",
+          "first_text_ms": 180.87683292105794,
+          "elapsed_ms": 450.82929101772606,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 18,
+          "chrf": 35.91
+        },
+        {
+          "id": "tra-ur-02",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Tomorrow we will go to the village to visit our grandfather.",
+          "source": "کل ہم اپنے دادا سے ملنے گاؤں جائیں گے۔",
+          "text": "We will meet at the house of our friend.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: کل ہم اپنے دادا سے ملنے گاؤں جائیں گے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 79,
+          "generated_tokens": 11,
+          "finish_reason": "stop",
+          "first_text_ms": 193.63445800263435,
+          "elapsed_ms": 795.9007079480216,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 40,
+          "chrf": 16.77
+        },
+        {
+          "id": "tra-ur-03",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "This book is lying on the table.",
+          "source": "یہ کتاب میز پر رکھی ہوئی ہے۔",
+          "text": "This book is being read by the moon.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: یہ کتاب میز پر رکھی ہوئی ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 72,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 192.71179207134992,
+          "elapsed_ms": 752.7885420713574,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 36,
+          "chrf": 43.53
+        },
+        {
+          "id": "tra-ur-04",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "The children are playing cricket in the park.",
+          "source": "بچے پارک میں کرکٹ کھیل رہے ہیں۔",
+          "text": "Children are playing cricket in the park.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: بچے پارک میں کرکٹ کھیل رہے ہیں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 74,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 194.89558297209442,
+          "elapsed_ms": 659.9242079537362,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 41,
+          "chrf": 90.23
+        },
+        {
+          "id": "tra-ur-05",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Hard work is the key to success.",
+          "source": "محنت کامیابی کی کنجی ہے۔",
+          "text": "Hard work is the key to success.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: محنت کامیابی کی کنجی ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 65,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 179.97329193167388,
+          "elapsed_ms": 646.5366249904037,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 32,
+          "chrf": 100.0
+        },
+        {
+          "id": "tra-ur-06",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Please speak slowly, I don't understand.",
+          "source": "براہ کرم آہستہ بولیں، مجھے سمجھ نہیں آ رہا۔",
+          "text": "Be careful what you say; you may not understand it back.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: براہ کرم آہستہ بولیں، مجھے سمجھ نہیں آ رہا۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 78,
+          "generated_tokens": 14,
+          "finish_reason": "stop",
+          "first_text_ms": 191.28820905461907,
+          "elapsed_ms": 990.1996670523658,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 56,
+          "chrf": 30.14
+        },
+        {
+          "id": "tra-ur-07",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "There are many historical places in this city.",
+          "source": "اس شہر میں بہت سے تاریخی مقامات ہیں۔",
+          "text": "There are many historical sites in this city.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: اس شہر میں بہت سے تاریخی مقامات ہیں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 75,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 187.75691697373986,
+          "elapsed_ms": 718.3134169317782,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 45,
+          "chrf": 82.38
+        },
+        {
+          "id": "tra-ur-08",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "The doctor advised me to rest.",
+          "source": "ڈاکٹر نے مجھے آرام کرنے کا مشورہ دیا۔",
+          "text": "The doctor advised me to take medicine.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: ڈاکٹر نے مجھے آرام کرنے کا مشورہ دیا۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 74,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 180.88329199235886,
+          "elapsed_ms": 640.5976250534877,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 39,
+          "chrf": 74.36
+        },
+        {
+          "id": "tra-ur-09",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "We should plant trees so that the environment stays clean.",
+          "source": "ہمیں درخت لگانے چاہئیں تاکہ ماحول صاف رہے۔",
+          "text": "We should plant trees to make the environment cleaner.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: ہمیں درخت لگانے چاہئیں تاکہ ماحول صاف رہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 80,
+          "generated_tokens": 11,
+          "finish_reason": "stop",
+          "first_text_ms": 188.59862489625812,
+          "elapsed_ms": 794.1401249263436,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 54,
+          "chrf": 65.67
+        },
+        {
+          "id": "tra-ur-10",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "I study three hours every day to prepare for the exam.",
+          "source": "امتحان کی تیاری کے لیے میں روزانہ تین گھنٹے پڑھتا ہوں۔",
+          "text": "I study for an exam every day for three hours.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: امتحان کی تیاری کے لیے میں روزانہ تین گھنٹے پڑھتا ہوں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 88,
+          "generated_tokens": 12,
+          "finish_reason": "stop",
+          "first_text_ms": 193.3144589420408,
+          "elapsed_ms": 853.841041913256,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "stop_tokens": [
+              "<|im_end|>",
+              "<|endoftext|>"
+            ]
+          },
+          "runtime": {
+            "transformers": "4.57.6",
+            "torch": "2.15.0",
+            "gradio": "6.17.3",
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "threads": 2
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 46,
+          "chrf": 51.13
+        }
+      ]
+    },
+    "browser": {
+      "one_token_probe": {
+        "text": "آ",
+        "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+        "prompt_tokens": 33,
+        "generated_tokens": 1,
+        "finish_reason": "length",
+        "first_text_ms": 89.625,
+        "elapsed_ms": 89.87999999523163,
+        "decode": {
+          "max_new_tokens": 1,
+          "temperature": 0,
+          "repetition_penalty": 1.1,
+          "cache_prompt": false
+        },
+        "tokens_per_second": 0,
+        "runtime": {
+          "wllama": "4.0.0",
+          "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "device": "WebAssembly",
+          "cross_origin_isolated": true,
+          "context_size": 2048,
+          "threads": 5
+        }
+      },
+      "smoke": [
+        {
+          "id": "smoke-en",
+          "lang": "en",
+          "expected_lang": "ur",
+          "source": "The weather is very pleasant today.",
+          "reference": "آج موسم بہت خوشگوار ہے۔",
+          "text": "آج موسم بہت خوشگوار ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 16,
+          "finish_reason": "stop",
+          "first_text_ms": 97.53500008583069,
+          "elapsed_ms": 264.7000000476837,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.52172121563082,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          }
+        },
+        {
+          "id": "smoke-ur",
+          "lang": "ur",
+          "expected_lang": "en",
+          "source": "لاہور اپنے کھانوں کے لیے مشہور ہے۔",
+          "reference": "Lahore is famous for its food.",
+          "text": "Lahore is famous for its food.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: لاہور اپنے کھانوں کے لیے مشہور ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 73,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 121.7150000333786,
+          "elapsed_ms": 217.52999997138977,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.20236664509568,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          }
+        }
+      ],
+      "translations": [
+        {
+          "id": "tra-en-01",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "آج موسم بہت خوشگوار ہے۔",
+          "source": "The weather is very pleasant today.",
+          "text": "آج موسم بہت خوشگوار ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The weather is very pleasant today.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 16,
+          "finish_reason": "stop",
+          "first_text_ms": 96.96000003814697,
+          "elapsed_ms": 266.67000007629395,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 82.57638315441784,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 23,
+          "chrf": 100.0
+        },
+        {
+          "id": "tra-en-02",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "جاتے وقت براہِ کرم دروازہ بند کر دیں۔",
+          "source": "Please close the door when you leave.",
+          "text": "جی ہمیشہ کسی بھی مدد کے لئے پورا چھوڑنا چاہیے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Please close the door when you leave.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 38,
+          "finish_reason": "stop",
+          "first_text_ms": 94.40499997138977,
+          "elapsed_ms": 556.8349999189377,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 77.94412880583275,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 46,
+          "chrf": 12.28
+        },
+        {
+          "id": "tra-en-03",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "میرا بھائی یونیورسٹی میں انجینئرنگ پڑھ رہا ہے۔",
+          "source": "My brother is studying engineering at the university.",
+          "text": "میرے بیٹی اس کامیابی کے لئے گریجویشن میں پڑھ رہی ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: My brother is studying engineering at the university.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 35,
+          "generated_tokens": 40,
+          "finish_reason": "stop",
+          "first_text_ms": 96.01999998092651,
+          "elapsed_ms": 566.9699999094009,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 80.74601031892604,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 52,
+          "chrf": 22.27
+        },
+        {
+          "id": "tra-en-04",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "کتابیں پڑھنے سے ہمارا علم اور تخیل بہتر ہوتا ہے۔",
+          "source": "Reading books improves our knowledge and imagination.",
+          "text": "کتابیں پڑھنا ہمارے علم اور جذبات کو بہتر بناتا ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Reading books improves our knowledge and imagination.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 31,
+          "finish_reason": "stop",
+          "first_text_ms": 97.3400000333786,
+          "elapsed_ms": 454.5,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 81.17212549210602,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 50,
+          "chrf": 46.4
+        },
+        {
+          "id": "tra-en-05",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ٹرین آٹھ بجے اسٹیشن سے روانہ ہوگی۔",
+          "source": "The train will leave the station at eight o'clock.",
+          "text": "ٹرین پہلے چھٹی کو مکمل کرنے کا موقع ملا۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The train will leave the station at eight o'clock.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 37,
+          "generated_tokens": 27,
+          "finish_reason": "stop",
+          "first_text_ms": 96.34499990940094,
+          "elapsed_ms": 394.6749999523163,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.72404554588078,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 40,
+          "chrf": 14.13
+        },
+        {
+          "id": "tra-en-06",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ہمیں اپنے بزرگوں کا احترام کرنا چاہیے اور ان کی مدد کرنی چاہیے۔",
+          "source": "We should respect our elders and help them.",
+          "text": "ہمیں ہر اچھا دوست کے ساتھ ملکت کرنی چاہئیں۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: We should respect our elders and help them.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 35,
+          "generated_tokens": 35,
+          "finish_reason": "stop",
+          "first_text_ms": 97.10500001907349,
+          "elapsed_ms": 500.20500004291534,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 81.78581737708072,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 43,
+          "chrf": 19.66
+        },
+        {
+          "id": "tra-en-07",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "اچھی صحت کے لیے صاف پانی ضروری ہے۔",
+          "source": "Clean water is essential for good health.",
+          "text": "صحت کے لیے سمندر مفید ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Clean water is essential for good health.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 18,
+          "finish_reason": "stop",
+          "first_text_ms": 99.63499999046326,
+          "elapsed_ms": 293.85000002384186,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 82.0879306598421,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 25,
+          "chrf": 30.01
+        },
+        {
+          "id": "tra-en-08",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "وہ پانچ سال سے اسپتال میں کام کر رہی ہے۔",
+          "source": "She has been working at the hospital for five years.",
+          "text": "وہ یونیورسٹی میں تعلیم حاصل کر رہی ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: She has been working at the hospital for five years.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 37,
+          "generated_tokens": 30,
+          "finish_reason": "stop",
+          "first_text_ms": 97.58500003814697,
+          "elapsed_ms": 448.8949999809265,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 79.63291969981135,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 38,
+          "chrf": 27.7
+        },
+        {
+          "id": "tra-en-09",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ہفتے کے آخر میں بازار میں بہت رش ہوتا ہے۔",
+          "source": "The market is crowded on weekends.",
+          "text": "کاروبار بہت پھولے گیا ہے اس کے دوران۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: The market is crowded on weekends.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 33,
+          "generated_tokens": 26,
+          "finish_reason": "stop",
+          "first_text_ms": 95.16499996185303,
+          "elapsed_ms": 386.74000000953674,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 82.28583465813527,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 37,
+          "chrf": 14.43
+        },
+        {
+          "id": "tra-en-10",
+          "lang": "en",
+          "expected_lang": "ur",
+          "reference": "ٹیکنالوجی نے رابطے کو تیز اور آسان بنا دیا ہے۔",
+          "source": "Technology has made communication faster and easier.",
+          "text": "ٹیکنالوجی نے مواصلات کو سرگرم اور بہتر بنایا ہے۔",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nTranslate into Urdu: Technology has made communication faster and easier.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 34,
+          "generated_tokens": 31,
+          "finish_reason": "stop",
+          "first_text_ms": 100.47000002861023,
+          "elapsed_ms": 462.3050000667572,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 80.17081728803504,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "ur",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 48,
+          "chrf": 40.36
+        },
+        {
+          "id": "tra-ur-01",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "I like tea very much.",
+          "source": "مجھے چائے بہت پسند ہے۔",
+          "text": "I really like tea.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: مجھے چائے بہت پسند ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 66,
+          "generated_tokens": 6,
+          "finish_reason": "stop",
+          "first_text_ms": 132.24000000953674,
+          "elapsed_ms": 180.71000003814697,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 69.5903909588164,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 18,
+          "chrf": 35.91
+        },
+        {
+          "id": "tra-ur-02",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Tomorrow we will go to the village to visit our grandfather.",
+          "source": "کل ہم اپنے دادا سے ملنے گاؤں جائیں گے۔",
+          "text": "We will meet at the house of our friend.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: کل ہم اپنے دادا سے ملنے گاؤں جائیں گے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 79,
+          "generated_tokens": 11,
+          "finish_reason": "stop",
+          "first_text_ms": 112.86000001430511,
+          "elapsed_ms": 220.31500005722046,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.83635144198524,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 40,
+          "chrf": 16.77
+        },
+        {
+          "id": "tra-ur-03",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "This book is lying on the table.",
+          "source": "یہ کتاب میز پر رکھی ہوئی ہے۔",
+          "text": "This book is being read by the moon.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: یہ کتاب میز پر رکھی ہوئی ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 72,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 118.84999990463257,
+          "elapsed_ms": 214.31499993801117,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.64778705132258,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 36,
+          "chrf": 43.53
+        },
+        {
+          "id": "tra-ur-04",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "The children are playing cricket in the park.",
+          "source": "بچے پارک میں کرکٹ کھیل رہے ہیں۔",
+          "text": "Children are playing cricket in the park.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: بچے پارک میں کرکٹ کھیل رہے ہیں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 74,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 113.17999994754791,
+          "elapsed_ms": 195.00499999523163,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 84.97981729339281,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 41,
+          "chrf": 90.23
+        },
+        {
+          "id": "tra-ur-05",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Hard work is the key to success.",
+          "source": "محنت کامیابی کی کنجی ہے۔",
+          "text": "Hard work is the key to success.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: محنت کامیابی کی کنجی ہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 65,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 117.42499995231628,
+          "elapsed_ms": 207.63999998569489,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 78.12957790495537,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 32,
+          "chrf": 100.0
+        },
+        {
+          "id": "tra-ur-06",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "Please speak slowly, I don't understand.",
+          "source": "براہ کرم آہستہ بولیں، مجھے سمجھ نہیں آ رہا۔",
+          "text": "Be careful, you don't understand me.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: براہ کرم آہستہ بولیں، مجھے سمجھ نہیں آ رہا۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 78,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 118.99000000953674,
+          "elapsed_ms": 215.45000004768372,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 82.86606082368866,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 36,
+          "chrf": 43.64
+        },
+        {
+          "id": "tra-ur-07",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "There are many historical places in this city.",
+          "source": "اس شہر میں بہت سے تاریخی مقامات ہیں۔",
+          "text": "There are many historical sites in this city.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: اس شہر میں بہت سے تاریخی مقامات ہیں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 75,
+          "generated_tokens": 10,
+          "finish_reason": "stop",
+          "first_text_ms": 115.51499998569489,
+          "elapsed_ms": 210.86500000953674,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 83.66956101370322,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 45,
+          "chrf": 82.38
+        },
+        {
+          "id": "tra-ur-08",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "The doctor advised me to rest.",
+          "source": "ڈاکٹر نے مجھے آرام کرنے کا مشورہ دیا۔",
+          "text": "The doctor advised me to take medicine.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: ڈاکٹر نے مجھے آرام کرنے کا مشورہ دیا۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 74,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 118.60000002384186,
+          "elapsed_ms": 207.52499997615814,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 78.87679444707366,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 39,
+          "chrf": 74.36
+        },
+        {
+          "id": "tra-ur-09",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "We should plant trees so that the environment stays clean.",
+          "source": "ہمیں درخت لگانے چاہئیں تاکہ ماحول صاف رہے۔",
+          "text": "We should plant trees to make the environment cleaner.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: ہمیں درخت لگانے چاہئیں تاکہ ماحول صاف رہے۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 80,
+          "generated_tokens": 11,
+          "finish_reason": "stop",
+          "first_text_ms": 116.78999996185303,
+          "elapsed_ms": 231.78999996185303,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 78.55829811302968,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 54,
+          "chrf": 65.67
+        },
+        {
+          "id": "tra-ur-10",
+          "lang": "ur",
+          "expected_lang": "en",
+          "reference": "I study three hours every day to prepare for the exam.",
+          "source": "امتحان کی تیاری کے لیے میں روزانہ تین گھنٹے پڑھتا ہوں۔",
+          "text": "I study for an exam every day.",
+          "rendered_prompt": "<|im_start|>system\nYou are Wasl, a helpful assistant.<|im_end|>\n<|im_start|>user\nدرج ذیل جملے کا انگریزی میں ترجمہ کریں: امتحان کی تیاری کے لیے میں روزانہ تین گھنٹے پڑھتا ہوں۔<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_tokens": 88,
+          "generated_tokens": 9,
+          "finish_reason": "stop",
+          "first_text_ms": 120.57000005245209,
+          "elapsed_ms": 206.0900000333786,
+          "decode": {
+            "max_new_tokens": 256,
+            "temperature": 0,
+            "repetition_penalty": 1.1,
+            "cache_prompt": false
+          },
+          "tokens_per_second": 81.49959250203749,
+          "runtime": {
+            "wllama": "4.0.0",
+            "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "device": "WebAssembly",
+            "cross_origin_isolated": true,
+            "context_size": 2048,
+            "threads": 5
+          },
+          "detected_lang": "en",
+          "language_match": true,
+          "code_switched": false,
+          "empty": false,
+          "chars": 30,
+          "chrf": 31.29
+        }
+      ]
+    }
+  },
+  "prompt_differences": [],
+  "summary": {
+    "gradio": {
+      "English → Urdu": {
+        "cases": 10,
+        "mean_sentence_chrf": 32.72,
+        "natural_stops": 10,
+        "target_language": 10,
+        "median_first_text_ms": 296.0,
+        "median_elapsed_ms": 2041.8
+      },
+      "Urdu → English": {
+        "cases": 10,
+        "mean_sentence_chrf": 59.01,
+        "natural_stops": 10,
+        "target_language": 10,
+        "median_first_text_ms": 189.9,
+        "median_elapsed_ms": 735.6
+      }
+    },
+    "browser": {
+      "English → Urdu": {
+        "cases": 10,
+        "mean_sentence_chrf": 32.72,
+        "natural_stops": 10,
+        "target_language": 10,
+        "median_first_text_ms": 97.0,
+        "median_elapsed_ms": 451.7
+      },
+      "Urdu → English": {
+        "cases": 10,
+        "mean_sentence_chrf": 58.38,
+        "natural_stops": 10,
+        "target_language": 10,
+        "median_first_text_ms": 118.0,
+        "median_elapsed_ms": 209.3
+      }
+    }
+  }
+}

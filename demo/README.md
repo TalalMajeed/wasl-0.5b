@@ -2,7 +2,7 @@
 
 | Folder | What | Where |
 |---|---|---|
-| `web/` | Static page configured to run the 994 MB F16 GGUF in the browser with wllama (llama.cpp in WebAssembly). Same modes as the phone app. | https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo |
+| `web/` | Static page configured to run the 994 MB FP16 GGUF through Wllama. Local Chrome passed. The hosted Space awaits the FP16 rollout. | https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo |
 | `gradio-space/` | Gradio app on transformers, same behaviour. Hugging Face now needs PRO to host Gradio Spaces, so run it locally: `pip install -r requirements.txt && python app.py` | local |
 
 To redeploy `web/`: run `web/fetch_wllama.sh`, then upload the folder to a static Space. The README front matter
@@ -26,7 +26,8 @@ backup. If presenting on the phone, rehearse the same sequence on that device.
 | Chat | What is the capital of Pakistan? | Islamabad |
 | Summarise | The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people. | One faithful sentence about the Indus and its role in supporting farming and supplying water. |
 
-All four prompts passed in local Chrome and Gradio on the Mac. The two
+All four prompts passed in local Chrome with FP16 and in Gradio with the
+Transformers checkpoint on the Mac. The two
 translations matched exactly. The summary wording varied and preserved the
 same facts. Present these as curated examples and use the
 [full Mac scorecard](../experiments/mac-translation-baseline/report.md) to
@@ -44,7 +45,7 @@ On 15 December 2026, the published browser demo and the local Gradio
 
 ## Mac translation scorecard
 
-[Read the baseline results and bilingual review](../experiments/mac-translation-baseline/report.md).
+[Read the FP16 results and earlier Q4 bilingual review](../experiments/mac-translation-baseline/report.md).
 
 Use the stop-calibrated [Transformers checkpoint](https://huggingface.co/SadCan/Wasl-0.5B)
 and the released [F16 GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).

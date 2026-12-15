@@ -1,4 +1,24 @@
-# Wasl Mac translation baseline
+# Wasl Mac translation scorecards
+
+## FP16 demo validation
+
+The 994 MB FP16 GGUF is the model configured in the browser and Flutter
+source builds. Local Chrome passed both translation smoke checks, the
+Islamabad question and the Indus River summary. It also correctly reported
+the one-token limit in the telemetry probe.
+
+| Direction | Mean sentence chrF | Natural stops | Median first text | Median completion |
+|---|---:|---:|---:|---:|
+| English → Urdu | 32.72 | 10/10 | 97.0 ms | 451.7 ms |
+| Urdu → English | 58.38 | 10/10 | 118.0 ms | 209.3 ms |
+
+All 20 responses used the expected language by script. The results describe
+local Chrome on the test Mac. The physical-phone test and hosted rollout
+are pending. The bilingual error audit below applies to the earlier run.
+
+[FP16 raw responses, telemetry, and hashes](baseline-f16.json)
+
+## Earlier Q4_K_M baseline
 
 The stop-calibrated Transformers checkpoint ran in local Gradio on CPU. The
 released Q4_K_M weights ran in headless Chrome through Wllama 4.0.0 on the same
@@ -7,10 +27,8 @@ and reported a natural stop. Both correctly reported a length stop after
 one generated token in the forced-cap check. The 20 benchmark cases used
 identical rendered prompts and prompt token counts across the two runtimes.
 
-The scorecard measures these two demo configurations as delivered. Gradio uses
-float32 Transformers inference and the browser uses quantized WebAssembly
-inference. A separate F16 versus Q4_K_M comparison within the same runtime
-would isolate the effect of quantization.
+This run compared float32 Transformers in Gradio with Q4_K_M in Chrome.
+Its bilingual error audit provides context for the translation limitations.
 
 [Raw responses, telemetry, and hashes](baseline.json) · [Reproduction instructions](../../demo/README.md#mac-translation-scorecard)
 

@@ -9,5 +9,9 @@ python term.py figures/term-quant.png "title" output.txt      # terminal-window 
 python build_report.py CS333_Gp-A3_M15.docx <Wasl-0.5B>/experiments figures CS417_Wasl-0.5B_Report.docx
 ```
 
-Every number is read from Saad's experiment folders (`wasl-v1`, `wasl-v1-stop`, `wasl-v1-six-models`)
-and from `quant-results.json` (scripts/11_quantize.py on an Apple M4, 14 December 2026).
+The report reads the saved training and evaluation results in `wasl-v1`,
+`wasl-v1-stop`, and `wasl-v1-six-models`. The deployment section uses the
+[FP16 Mac scorecard](../../experiments/mac-translation-baseline/baseline-f16.json)
+and the [historical quantization measurements](quant-results.json) from the
+Apple M4 run on 14 December 2026. The earlier Q4 simulator images remain labeled
+as historical evidence.
