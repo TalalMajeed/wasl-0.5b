@@ -14,7 +14,7 @@ bash tool/fetch_model.sh /path/to/wasl-0.5b-f16.gguf
 flutter run
 ```
 
-The [F16 weights](https://huggingface.co/SadCan/Wasl-0.5B-GGUF/blob/main/wasl-0.5b-f16.gguf)
+The [F16 weights](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf)
 are bundled with the build. Android needs room for a second copy on first launch.
 Budget additional memory for the runtime and context cache.
 Local Chrome passed the four presentation prompts with the same weights.

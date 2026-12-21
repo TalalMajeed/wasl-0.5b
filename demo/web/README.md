@@ -8,7 +8,7 @@ app_file: index.html
 pinned: false
 license: apache-2.0
 models:
-  - SadCan/Wasl-0.5B-GGUF
+  - SadCan/Wasl-0.5B
 short_description: Bilingual Urdu-English 0.5B assistant in the browser
 custom_headers:
   cross-origin-embedder-policy: credentialless
@@ -22,4 +22,4 @@ Pick a mode (Chat, English → Urdu, Urdu → English, Summarise) and type only 
 instruction the model was trained with.
 
 The first visit downloads the model. Subsequent visits can use the cached copy.
-The [FP16 weights](https://huggingface.co/SadCan/Wasl-0.5B-GGUF) are maintained in Saad’s Hugging Face account.
+The [FP16 weights](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf) are part of the [Wasl-0.5B release](https://huggingface.co/SadCan/Wasl-0.5B).

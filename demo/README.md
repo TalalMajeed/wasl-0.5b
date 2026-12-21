@@ -2,16 +2,14 @@
 
 | Folder | What | Where |
 |---|---|---|
-| `web/` | Static page configured to run the 994 MB FP16 GGUF through Wllama. Local Chrome passed. The hosted Space awaits the FP16 rollout. | https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo |
+| `web/` | The local browser build runs the 994 MB FP16 GGUF through Wllama. The hosted Space serves Q4_K_M. | https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo |
 | `gradio-space/` | Gradio app on transformers, same behaviour. Hugging Face now needs PRO to host Gradio Spaces, so run it locally: `pip install -r requirements.txt && python app.py` | local |
 
 To redeploy `web/`: run `web/fetch_wllama.sh`, then upload the folder to a static Space. The README front matter
 sets the COOP/COEP headers that let wllama use multiple threads.
 
-Weights are available from Saad’s Hugging Face repositories for
-[Transformers](https://huggingface.co/SadCan/Wasl-0.5B),
-[CPT](https://huggingface.co/SadCan/Wasl-0.5B-CPT), and
-[GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+The [Wasl-0.5B release](https://huggingface.co/SadCan/Wasl-0.5B) provides Transformers weights and the
+[FP16 GGUF](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf). The [CPT checkpoint](https://huggingface.co/SadCan/Wasl-0.5B-CPT) has its own repository.
 
 ## Presentation walkthrough
 
@@ -29,8 +27,8 @@ backup. If presenting on the phone, rehearse the same sequence on that device.
 | Chat | What is the capital of Pakistan? | Islamabad |
 | Summarise | The Indus River flows through Pakistan and supports farming across Punjab and Sindh, providing water for millions of people. | One faithful sentence about the Indus and its role in supporting farming and supplying water. |
 
-All four prompts passed in local Chrome with FP16 and in Gradio with the
-Transformers checkpoint on the Mac. The two
+Local Chrome with FP16 and Gradio with the Transformers checkpoint produced
+the expected responses for the four curated examples on the Mac. The two
 translations matched exactly. The summary wording varied and preserved the
 same facts. Present these as curated examples and use the
 [full Mac scorecard](../experiments/mac-translation-baseline/report.md) to
@@ -51,7 +49,7 @@ On 15 December 2026, the published browser demo and the local Gradio
 [Read the FP16 results and earlier Q4 bilingual review](../experiments/mac-translation-baseline/report.md).
 
 Use the stop-calibrated [Transformers checkpoint](https://huggingface.co/SadCan/Wasl-0.5B)
-and the released [F16 GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+and the released [F16 GGUF](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf).
 From the repository root, with Python 3.12, the Wasl dependencies including
 Gradio 6.17.3, Google Chrome, and `playwright-cli` installed:
 

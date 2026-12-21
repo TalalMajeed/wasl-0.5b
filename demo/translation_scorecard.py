@@ -265,8 +265,11 @@ def main():
         "prompts_sha256": checksum(PROMPTS),
         "models": {
             "gradio": {"repo": "SadCan/Wasl-0.5B", "sha256": CHECKPOINT_SHA256},
-            "browser": {"repo": "SadCan/Wasl-0.5B-GGUF", "variant": args.gguf_variant,
-                        "sha256": gguf_checksum},
+            "browser": {
+                "repo": "SadCan/Wasl-0.5B" if args.gguf_variant == "f16" else "SadCan/Wasl-0.5B-GGUF",
+                "variant": args.gguf_variant,
+                "sha256": gguf_checksum,
+            },
         },
         "runs": {"gradio": gradio, "browser": chrome_results},
         "prompt_differences": prompt_differences,

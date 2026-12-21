@@ -318,8 +318,8 @@ Plan (agreed with Talal as the "amaze the class" element):
    script comes from a clone of github.com/ggml-org/llama.cpp at `~/llama.cpp`
    or `LLAMA_CPP_DIR`; the script prints the clone command if it is missing).
    The final report uses the [recorded Apple M4 quantization run](submission/report/quant-results.json).
-   Saad published the variants in the [GGUF repository](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
-   Use the FP16 file for deployment and the smaller builds for research comparison.
+   Use the [FP16 GGUF from the Wasl release](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf) for deployment.
+   The smaller builds are available in the [original GGUF repository](https://huggingface.co/SadCan/Wasl-0.5B-GGUF) for research comparison.
 2. **Talal builds the phone app** (Flutter or similar, with llama.cpp bindings)
    that bundles the F16 GGUF (994 MB) and chats fully offline, Urdu
    right-to-left in Nastaliq, and compiles it. Not Saad's job; do not build it.

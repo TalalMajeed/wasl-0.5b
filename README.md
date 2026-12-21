@@ -17,17 +17,16 @@ LLM-as-a-judge evaluation of 60 bilingual prompts, then quantised for on-device 
 | [Stop-token calibration](experiments/wasl-v1-stop/report.html) | Both Wasl SFT variants stopped naturally on all 60 bilingual prompts. The mean judge-score difference for CPT followed by SFT versus direct SFT was −0.05 points (95% paired bootstrap interval −0.60 to +0.42). |
 | [Source-checked summarization](experiments/wasl-source-check/README.md) | The checker returned labeled source excerpts for 58 of 60 passages. The loop-trained LoRA delivered two complete sentences on 25 of 60 passages, versus 11 for the unchanged checkpoint. See the linked factuality estimates and manual audits. |
 | [Six-model benchmark](experiments/wasl-v1-six-models/ranking.md) | The loop-trained LoRA ranked first on the 60-prompt set at 3.68/10 versus 3.45/10 for the original LoRA. The 95% paired bootstrap interval for the difference was −0.17 to +0.62. |
-| [Mac translation scorecards](experiments/mac-translation-baseline/report.md) | FP16 in local Chrome passed all four presentation prompts and stopped naturally on all 20 translation cases. The earlier Q4 comparison includes a bilingual error audit. |
+| [Mac translation scorecards](experiments/mac-translation-baseline/report.md) | FP16 in local Chrome produced the expected responses for the four curated examples and stopped naturally on all 20 translation cases. The earlier Q4 comparison includes a bilingual error audit. |
 
-The browser and Flutter source builds use the 994 MB FP16 GGUF. Local Chrome
-validation is complete. The hosted browser rollout and physical-phone validation
-are pending.
+The local browser and Flutter builds use the 994 MB FP16 GGUF. The hosted
+browser demo serves Q4_K_M. The FP16 phone build awaits a physical-device test.
 
 - [Technical report](submission/CS417_Wasl-0.5B_Report.pdf)
 - [Submission files and ZIP on Google Drive](https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ)
 - [Browser demo](https://talalcoder-wasl-0-5b-demo.static.hf.space/index.html), [local Gradio demo](demo/README.md), and [Flutter app](mobile/README.md)
 - [Four-prompt demo walkthrough](demo/README.md#presentation-walkthrough)
-- Saad’s Hugging Face repositories for [Wasl-0.5B](https://huggingface.co/SadCan/Wasl-0.5B), [CPT](https://huggingface.co/SadCan/Wasl-0.5B-CPT), [GGUF](https://huggingface.co/SadCan/Wasl-0.5B-GGUF), and [research adapters](https://huggingface.co/SadCan/Wasl-0.5B-Research)
+- Hugging Face: [Wasl-0.5B release (Transformers and FP16 GGUF)](https://huggingface.co/SadCan/Wasl-0.5B), [CPT checkpoint](https://huggingface.co/SadCan/Wasl-0.5B-CPT), and [research adapters](https://huggingface.co/SadCan/Wasl-0.5B-Research)
 
 Saad Khan ran the training and evaluation experiments. Muhammad Talal Majeed built
 the on-device app and browser demo.

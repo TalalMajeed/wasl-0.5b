@@ -31,7 +31,7 @@ ANNEX_LINKS = (
     ("GitHub repository", "https://github.com/TalalMajeed/wasl-0.5b"),
     ("Wasl-0.5B Transformers weights", "https://huggingface.co/SadCan/Wasl-0.5B"),
     ("Continual pre-training checkpoint", "https://huggingface.co/SadCan/Wasl-0.5B-CPT"),
-    ("FP16 GGUF weights", "https://huggingface.co/SadCan/Wasl-0.5B-GGUF/blob/main/wasl-0.5b-f16.gguf"),
+    ("FP16 GGUF weights", "https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf"),
     ("Research adapters, including loop-trained LoRA", "https://huggingface.co/SadCan/Wasl-0.5B-Research"),
     ("Hosted browser demo", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo"),
     ("Google Drive submission folder", "https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ"),
@@ -254,7 +254,7 @@ H("1. Executive Summary:")
 P("**Wasl-0.5B** (وصل, \"connection\") is a bilingual Urdu-English assistant built from **Qwen2.5-0.5B** by "
   "**continual pre-training (CPT)** on the Assignment 1 Urdu corpus with an English replay buffer, then **supervised "
   "fine-tuning (SFT)** on Urdu and English instructions in ChatML. Training used LoRA (r = 64) on a free Colab T4. "
-  "The browser and Flutter demo builds use the 994 MB FP16 GGUF.")
+  "The local browser and Flutter builds use the 994 MB FP16 GGUF.")
 B(f"Urdu test perplexity fell from {ppl['base'][u]['ppl']:.2f} to {ppl['cpt_u75'][u]['ppl']:.2f} after CPT at 75% Urdu, "
   f"with English unchanged ({ppl['base'][e_]['ppl']:.2f} → {ppl['cpt_u75'][e_]['ppl']:.2f}).")
 B("More Urdu in CPT improves Urdu but costs English; 75% Urdu is the best trade-off (Question 1).")
@@ -262,11 +262,11 @@ B(f"Both fine-tuned models answer in the right language 60 of 60 times and trans
   f"Qwen2.5-0.5B-Instruct (chrF {chrf('sft_cpt_u75'):.1f} versus {chrf('instruct'):.1f}). CPT then SFT ties direct SFT "
   "on the judge but has lower Urdu perplexity and fewer hallucinations (Question 2).")
 B(f"The FP16 build measured {f16['tokens_per_s']:.0f} tokens/s in llama-bench on an Apple M4. "
-  "Local Chrome passed all four presentation prompts with FP16.")
+  "FP16 produced the expected responses for the four curated examples in local Chrome.")
 links = B("**Links: **")
 add_link(links, "Weights and adapters", "https://huggingface.co/SadCan")
 _run(links, " · ")
-add_link(links, "Hosted demo", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo")
+add_link(links, "Hosted demo (Q4_K_M)", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo")
 _run(links, " · ")
 add_link(links, "Google Drive submission", "https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ")
 
@@ -363,8 +363,8 @@ browser = mac_f16["summary"]["browser"]
 P(f"The Flutter app in **mobile/** bundles the {f16['size_mb']:.0f} MB FP16 model for offline use through "
   f"llamadart. In local Chrome with Wllama, FP16 stopped naturally on all 20 translation cases. Mean sentence "
   f"chrF was {browser['English → Urdu']['mean_sentence_chrf']:.2f} for English to Urdu and "
-  f"{browser['Urdu → English']['mean_sentence_chrf']:.2f} for Urdu to English. The hosted browser demo is "
-  "awaiting the FP16 deployment, and the phone build awaits a physical-device test.")
+  f"{browser['Urdu → English']['mean_sentence_chrf']:.2f} for Urdu to English. The hosted browser demo serves Q4_K_M. "
+  "The FP16 phone build awaits a physical-device test.")
 FIG(APP_FIGS[1][0] if len(APP_FIGS) > 1 else "app-screens.png",
     "Earlier Q4 build in the iOS simulator: suggested prompts (left) and Urdu to English mode (right)", 4.4)
 
@@ -383,14 +383,14 @@ TABLE([["Member", "Implementation", "Experiments", "Analysis", "Documentation"],
       [2300, 2100, 2100, 1800, 1780])
 
 H("10. AI Use and Conclusion:")
-P("Codex and Claude Code assisted with coding tasks. Wasl-0.5B shows that a 0.5B model can become "
+conclusion = P("Codex and Claude Code assisted with coding tasks. Wasl-0.5B shows that a 0.5B model can become "
   "a usable bilingual assistant on a free GPU. CPT with 25% English "
   "replay more than halves Urdu perplexity with little change in English, and both SFT variants used the expected "
-  "language on all 60 test prompts. The FP16 demo passed the four curated examples in local Chrome. Translation "
+  "language on all 60 test prompts. Validation in local Chrome covered the four curated examples with FP16. Translation "
   "fidelity and factual accuracy remain open problems.")
-
-loop = P("**Loop-trained research prototype. **The rank-16 loop-trained LoRA repeated layers 10–13 during prefill and decoding. On 60 bilingual prompts it scored 3.68/10 versus 3.45/10 for the original adapter. The paired 95% interval for the difference was −0.17 to +0.62. The adapters differed in trainable layer coverage and inference depth, so the comparison cannot isolate the effect of looping. The demo uses the stop-calibrated checkpoint at native depth. ")
-add_link(loop, "Six-model benchmark", "https://github.com/TalalMajeed/wasl-0.5b/blob/main/experiments/wasl-v1-six-models/ranking.md")
+_run(conclusion, " The ")
+add_link(conclusion, "six-model benchmark", "https://github.com/TalalMajeed/wasl-0.5b/blob/main/experiments/wasl-v1-six-models/ranking.md")
+_run(conclusion, " could not isolate the effect of looping.")
 
 H("11. References:")
 for i, ref in enumerate([
