@@ -18,4 +18,4 @@ by Muhammad Talal Majeed and Saad Khan. Pick a mode (Chat, English → Urdu, Urd
 only the text; the app adds the instruction the model was trained with.
 
 Gradio uses the Transformers checkpoint. The browser and Flutter demos use the
-[FP16 GGUF release](https://huggingface.co/SadCan/Wasl-0.5B-GGUF).
+[FP16 GGUF in the Wasl release](https://huggingface.co/SadCan/Wasl-0.5B/blob/main/wasl-0.5b-f16.gguf).

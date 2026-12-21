@@ -78,7 +78,7 @@ import { Wllama } from './wllama/index.js';
 const scorecard = location.hostname === '127.0.0.1' &&
   new URLSearchParams(location.search).get('scorecard') === '1';
 const MODEL_URL = scorecard ? './wasl-scorecard.gguf' :
-  'https://huggingface.co/SadCan/Wasl-0.5B-GGUF/resolve/0977da51c169d362d2d20075056ad5c4d35c6784/wasl-0.5b-f16.gguf';
+  'https://huggingface.co/SadCan/Wasl-0.5B/resolve/47b37740869ccbd70612824c497ae6d734e83681/wasl-0.5b-f16.gguf';
 // Same fixed instructions the model was fine-tuned and evaluated with (and the phone app uses).
 const MODES = [
   { label: 'Chat', ins: '', hint: 'Type your message' },

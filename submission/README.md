@@ -20,13 +20,13 @@ The report draws on the [full training run](../experiments/wasl-v1/report.html),
 [source-checked summarization experiments](../experiments/wasl-source-check/README.md)
 include their own reports and audits.
 
-The submission documents describe the 994 MB FP16 GGUF configured for the browser
-and Flutter demos. Local Chrome passed the four presentation prompts. The hosted
-rollout and physical-phone test are pending. The quantization table and simulator
-screenshots document the earlier comparison.
+The local browser and Flutter builds use the 994 MB FP16 GGUF. Local Chrome
+produced the expected responses for the four curated examples. The hosted browser
+demo serves Q4_K_M. The FP16 phone build awaits a physical-device test. The
+quantization table and simulator screenshots document the earlier comparison.
 
 For the presentation, use the [demo walkthrough](../demo/README.md#presentation-walkthrough)
 and cite the [Mac translation scorecards](../experiments/mac-translation-baseline/report.md)
-when discussing translation quality. The [model weights](https://huggingface.co/SadCan/Wasl-0.5B)
+when discussing translation quality. The [Wasl release (Transformers and FP16 GGUF)](https://huggingface.co/SadCan/Wasl-0.5B)
 and [research adapters](https://huggingface.co/SadCan/Wasl-0.5B-Research) are in Saad’s
 Hugging Face account. See the [Flutter app](../mobile/README.md) for the phone build.
