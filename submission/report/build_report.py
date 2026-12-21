@@ -27,6 +27,15 @@ EX = {k: copy.deepcopy(els[i]) for k, i in dict(
     h=18, p=19, b0=20, b1=26, img=37, cap=38, gap=33, tbl=32, ref=123, code=55).items()}
 COVER_END = 16  # elements before this index are the cover page (and its page break)
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+ANNEX_LINKS = (
+    ("GitHub repository", "https://github.com/TalalMajeed/wasl-0.5b"),
+    ("Wasl-0.5B Transformers weights", "https://huggingface.co/SadCan/Wasl-0.5B"),
+    ("Continual pre-training checkpoint", "https://huggingface.co/SadCan/Wasl-0.5B-CPT"),
+    ("FP16 GGUF weights", "https://huggingface.co/SadCan/Wasl-0.5B-GGUF/blob/main/wasl-0.5b-f16.gguf"),
+    ("Research adapters, including loop-trained LoRA", "https://huggingface.co/SadCan/Wasl-0.5B-Research"),
+    ("Hosted browser demo", "https://huggingface.co/spaces/TalalCoder/Wasl-0.5B-demo"),
+    ("Google Drive submission folder", "https://drive.google.com/drive/folders/1hg6urp5AARJOyN65WA-jbz7tp0pbLHSZ"),
+)
 
 # ---------------------------------------------------------------- data
 ppl = {m: json.loads((STOP / "outputs/ppl" / f"{m}.json").read_text())
@@ -107,12 +116,12 @@ def add(el):
 
 def H(text):
     _fill(e := copy.deepcopy(EX["h"]), f"**{text}**")
-    add(e)
+    return add(e)
 
 
 def P(text):
     _fill(e := copy.deepcopy(EX["p"]), text)
-    add(e)
+    return add(e)
 
 
 def B(text, level=0):
@@ -374,12 +383,14 @@ TABLE([["Member", "Implementation", "Experiments", "Analysis", "Documentation"],
       [2300, 2100, 2100, 1800, 1780])
 
 H("10. AI Use and Conclusion:")
-P("Claude helped write the code, phone app and original report. Claude Sonnet 5.5 served as the blind judge. Codex "
-  "helped run the Mac scorecard and update the deployment documentation. Wasl-0.5B shows that a 0.5B model can become "
+P("Codex and Claude Code assisted with coding tasks. Wasl-0.5B shows that a 0.5B model can become "
   "a usable bilingual assistant on a free GPU. CPT with 25% English "
   "replay more than halves Urdu perplexity with little change in English, and both SFT variants used the expected "
   "language on all 60 test prompts. The FP16 demo passed the four curated examples in local Chrome. Translation "
   "fidelity and factual accuracy remain open problems.")
+
+loop = P("**Loop-trained research prototype. **The rank-16 loop-trained LoRA repeated layers 10–13 during prefill and decoding. On 60 bilingual prompts it scored 3.68/10 versus 3.45/10 for the original adapter. The paired 95% interval for the difference was −0.17 to +0.62. The adapters differed in trainable layer coverage and inference depth, so the comparison cannot isolate the effect of looping. The demo uses the stop-calibrated checkpoint at native depth. ")
+add_link(loop, "Six-model benchmark", "https://github.com/TalalMajeed/wasl-0.5b/blob/main/experiments/wasl-v1-six-models/ranking.md")
 
 H("11. References:")
 for i, ref in enumerate([
@@ -390,6 +401,12 @@ for i, ref in enumerate([
         "M. Popović. chrF: character n-gram F-score for automatic MT evaluation. WMT 2015.",
         "G. Gerganov et al. llama.cpp. https://github.com/ggml-org/llama.cpp"], 1):
     REF(f"[{i}]\t{ref}")
+
+annex = H("ANNEX A")
+Paragraph(annex, d).paragraph_format.page_break_before = True
+P("Project resources")
+for label, url in ANNEX_LINKS:
+    add_link(B(""), label, url)
 
 body.append(sect)
 
